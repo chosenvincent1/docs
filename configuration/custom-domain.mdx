@@ -1,0 +1,143 @@
+---
+title: "Set Up a Custom Domain for Your Accord Documentation"
+sidebarTitle: "Custom Domain"
+description: "Connect your own domain (e.g., docs.yourcompany.com) to Accord in three steps: add a CNAME record, verify ownership, and enable HTTPS automatically."
+---
+
+By default, your Accord site is accessible at a subdomain of `accord.dev`. Connecting your own domain — such as `docs.yourcompany.com` — gives your documentation a polished, professional feel and keeps readers inside your brand experience. Accord handles SSL certificate provisioning automatically, so you never need to manage TLS certificates yourself. This guide walks you through every step, from entering your domain in the dashboard to confirming your site is live on HTTPS.
+
+## Prerequisites
+
+Before you begin, make sure you have the following:
+
+- **An Accord Pro plan.** Custom domains are available on Pro and above. You can upgrade from your [billing settings](https://app.accord.dev/settings/billing).
+- **Access to your domain's DNS settings.** You'll need to add a CNAME record, which is done through your domain registrar or DNS provider (e.g., Cloudflare, Route 53, Namecheap, Google Domains).
+- **A subdomain chosen in advance.** Most teams use `docs.yourcompany.com`, but `help.yourcompany.com` or any other subdomain works equally well.
+
+<Note>
+  Accord does not currently support apex (root) domains such as `yourcompany.com` directly. Use a subdomain like `docs.yourcompany.com` instead.
+</Note>
+
+---
+
+## Setup Steps
+
+<Steps>
+
+<Step title="Open the Custom Domain settings in your dashboard">
+  Log in to [app.accord.dev](https://app.accord.dev), navigate to your project, and open **Settings → Custom Domain**. You'll see an empty input field where you'll enter your desired domain.
+</Step>
+
+<Step title="Enter your custom domain">
+  Type the full subdomain you want to use — for example, `docs.yourcompany.com` — into the **Custom Domain** field and click **Save**. Accord will display the CNAME target you need to add to your DNS configuration.
+
+  ```
+  Target: accord.dev
+  ```
+
+  Keep this page open while you complete the next step.
+</Step>
+
+<Step title="Add a CNAME record in your DNS provider">
+  Log in to your DNS provider and create a new **CNAME** record with the following values:
+
+  | Field  | Value                  |
+  | ------ | ---------------------- |
+  | Type   | `CNAME`                |
+  | Name   | `docs` (or your chosen subdomain prefix) |
+  | Value  | `accord.dev`           |
+  | TTL    | `3600` (or your provider's default) |
+
+  The exact interface differs between DNS providers, but the fields above are standard across all of them.
+
+  <CodeGroup>
+
+  ```text Cloudflare
+  Type:    CNAME
+  Name:    docs
+  Target:  accord.dev
+  Proxy:   DNS only (grey cloud) — do NOT proxy through Cloudflare
+  TTL:     Auto
+  ```
+
+  ```text Route 53
+  Record type:  CNAME
+  Record name:  docs.yourcompany.com
+  Value:        accord.dev
+  TTL:          300
+  ```
+
+  ```text Namecheap
+  Type:   CNAME Record
+  Host:   docs
+  Value:  accord.dev
+  TTL:    Automatic
+  ```
+
+  </CodeGroup>
+
+  <Warning>
+    If you use Cloudflare, make sure the CNAME record is set to **DNS only** (grey cloud icon), not **Proxied** (orange cloud). Proxying through Cloudflare will interfere with Accord's SSL provisioning.
+  </Warning>
+</Step>
+
+<Step title="Verify your domain in Accord">
+  Return to the Accord dashboard and click **Verify**. Accord checks that your CNAME record is pointing to `accord.dev` and then automatically provisions a free SSL certificate via Let's Encrypt. This usually takes less than two minutes once DNS has propagated.
+
+  When verification succeeds, the dashboard shows a green **Verified** badge next to your domain and confirms that HTTPS is active.
+</Step>
+
+<Step title="Update baseUrl in your docs.json">
+  Open your `docs.json` file and set the `baseUrl` field to your new custom domain. This ensures Accord generates correct canonical URLs, sitemaps, and OpenGraph tags.
+
+  ```json docs.json
+  {
+    "name": "Acme Docs",
+    "baseUrl": "https://docs.yourcompany.com"
+  }
+  ```
+
+  Commit and push this change to trigger a redeploy. Your documentation site is now live at your custom domain.
+</Step>
+
+</Steps>
+
+---
+
+## DNS Propagation
+
+DNS changes don't take effect instantly — they propagate across the global DNS network over time. In most cases you'll see the change reflected within **15–30 minutes**, but in rare cases propagation can take **up to 48 hours**, depending on your domain registrar and the TTL of your previous DNS records.
+
+You can check propagation status at any time using a tool like [dnschecker.org](https://dnschecker.org) — search for your subdomain and select **CNAME** as the record type. Once most global regions show `accord.dev` as the value, click **Verify** in the Accord dashboard.
+
+<Note>
+  Clicking **Verify** before DNS has fully propagated won't cause any harm — simply wait a few minutes and try again.
+</Note>
+
+---
+
+## Troubleshooting
+
+<Accordion title="Domain shows 'Not Verified' even after adding the CNAME">
+  This usually means DNS hasn't propagated yet, or the CNAME record was entered incorrectly. Double-check the following:
+
+  - The **Name** field contains only the subdomain prefix (e.g., `docs`), not the full domain.
+  - The **Value** field is exactly `accord.dev` with no trailing path or slash.
+  - You saved the record and waited at least 15 minutes.
+
+  Run `dig docs.yourcompany.com CNAME +short` in your terminal to inspect what value is currently resolving. It should return `accord.dev.`.
+</Accordion>
+
+<Accordion title="SSL certificate error or 'Not Secure' warning in the browser">
+  If your domain is verified but the browser shows a certificate warning, Cloudflare proxy mode is the most common cause. Set the CNAME record to **DNS only** in Cloudflare, wait a few minutes, then click **Re-provision SSL** in the Accord dashboard.
+
+  If you are not using Cloudflare, try revoking and re-provisioning the certificate by removing the custom domain in dashboard settings and adding it again.
+</Accordion>
+
+<Accordion title="Site loads but redirects to the accord.dev subdomain">
+  Make sure you have updated the `baseUrl` field in `docs.json` to your custom domain and pushed the change. Without this update, internal links and redirects may still reference the default Accord subdomain.
+</Accordion>
+
+<Accordion title="My apex domain (e.g., yourcompany.com) isn't working">
+  Accord requires a subdomain. Configure a redirect at your DNS provider or web host from the apex domain to your `docs.` subdomain. For example, in Cloudflare you can create a **Page Rule** or **Redirect Rule** that sends `yourcompany.com/docs/*` to `docs.yourcompany.com/*`.
+</Accordion>

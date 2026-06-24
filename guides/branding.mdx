@@ -1,0 +1,164 @@
+---
+title: "Customizing Your Accord Documentation Site's Branding"
+sidebarTitle: "Branding"
+description: "Set your site name, logo, favicon, color scheme, and theme in docs.json to match your brand identity and deliver a consistent experience."
+---
+
+First impressions matter, and your documentation site is often the first polished surface a new user encounters. Accord gives you full control over your site's visual identity — from the name in the browser tab to the exact shade of your primary color — all through a few fields in `docs.json`.
+
+## Site Name
+
+The `name` field sets the text that appears in the browser tab, the top of the sidebar, and any auto-generated metadata. Keep it short and recognizable — your product name or company name works best.
+
+```json
+{
+  "name": "Accord"
+}
+```
+
+<Note>
+  The `name` field is separate from the logo. Even if you display a logo image, `name` is still used as the accessible text alternative and in places where images aren't rendered (such as search engine results).
+</Note>
+
+## Logo
+
+Accord supports separate logo images for light and dark mode. Providing both ensures your logo looks sharp regardless of the visitor's system or theme preference. SVG is strongly recommended because it scales to any resolution without blurring, but PNG with a transparent background also works well.
+
+```json
+{
+  "logo": {
+    "light": "/logo/logo-light.svg",
+    "dark": "/logo/logo-dark.svg"
+  }
+}
+```
+
+<Tabs>
+  <Tab title="SVG (Recommended)">
+    SVG logos are resolution-independent and typically much smaller in file size than raster images. Export your logo from Figma, Illustrator, or your design tool of choice as an SVG and drop it in a `/logo/` directory at the root of your repository.
+
+    ```json
+    {
+      "logo": {
+        "light": "/logo/logo-light.svg",
+        "dark": "/logo/logo-dark.svg"
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="PNG">
+    If you only have a raster logo, use a PNG with a transparent background. Export at 2× or 3× the display size to stay sharp on high-density screens.
+
+    ```json
+    {
+      "logo": {
+        "light": "/logo/logo-light@2x.png",
+        "dark": "/logo/logo-dark@2x.png"
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Single logo">
+    If your logo works on both light and dark backgrounds (for example, a fully black or white wordmark), you can point both keys to the same file, or use a version that adapts automatically.
+
+    ```json
+    {
+      "logo": {
+        "light": "/logo/logo.svg",
+        "dark": "/logo/logo.svg"
+      }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+<Tip>
+  Keep your logo file below 50 KB. Large logo files slow down the initial page load — especially on mobile connections.
+</Tip>
+
+## Favicon
+
+The favicon appears in browser tabs and bookmarks. Accord supports both `.ico` and `.svg` formats. An SVG favicon is the modern choice: it's a single file that looks correct at every size, including the tiny 16×16 pixel browser tab and the larger 180×180 pixel Apple touch icon.
+
+```json
+{
+  "favicon": "/favicon.svg"
+}
+```
+
+<Accordion title="Why SVG favicons are preferred">
+  Traditional `.ico` files bundle multiple resolutions (16px, 32px, 48px) into one file. An SVG favicon achieves the same result with a single, much smaller file — and modern browsers (Chrome, Firefox, Safari, Edge) all support it. If you need to support very old browsers, you can still use `.ico`, but for most documentation sites SVG is the right choice.
+</Accordion>
+
+## Colors
+
+The `colors` object lets you define your brand's primary color and its light/dark mode variants. Accord uses these values to tint interactive elements, active sidebar links, buttons, and code block highlights.
+
+```json
+{
+  "colors": {
+    "primary": "#6366F1",
+    "light": "#818CF8",
+    "dark": "#4338CA"
+  }
+}
+```
+
+| Key | Usage |
+|---|---|
+| `primary` | The default brand color, used on neutral backgrounds and in the auto-detected fallback. |
+| `light` | Applied when the site renders in **light mode**. Should be dark enough to pass WCAG AA contrast on a white background. |
+| `dark` | Applied when the site renders in **dark mode**. Should be light enough to pass WCAG AA contrast on a dark background. |
+
+<Warning>
+  Always check the contrast ratio of your `light` color against a white background, and your `dark` color against a dark background. Use a tool like the [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/) to ensure a minimum ratio of 4.5:1 for body-sized text.
+</Warning>
+
+## Themes
+
+Accord ships with a set of curated built-in themes. Each theme defines the overall typographic style, spacing rhythm, and component aesthetics. Choose the one that best matches your brand's personality, then fine-tune with your `colors` config.
+
+| Theme | Character |
+|---|---|
+| `luma` | Clean, minimal, high contrast. A solid default for developer tools. |
+| `palm` | Warm and relaxed, with slightly rounded corners and generous whitespace. |
+| `almond` | Earthy and muted — works well for content-heavy knowledge bases. |
+| `aspen` | Crisp and structured, with a slightly editorial feel. |
+| `maple` | Bold and confident, with strong typographic hierarchy. |
+| `sequoia` | Deep and technical — suits API references and developer docs. |
+| `willow` | Soft and approachable, ideal for end-user-facing help centers. |
+
+```json
+{
+  "theme": "luma"
+}
+```
+
+<Tip>
+  You can change the theme at any time with no impact on your content. Try a few options in a preview branch before settling on one for production.
+</Tip>
+
+## Full Branding Configuration Example
+
+The snippet below shows a complete `docs.json` branding configuration for a fictional product called "Beacon". You can copy this as a starting point and replace each value with your own.
+
+```json
+{
+  "name": "Beacon",
+  "logo": {
+    "light": "/logo/beacon-light.svg",
+    "dark": "/logo/beacon-dark.svg"
+  },
+  "favicon": "/favicon.svg",
+  "colors": {
+    "primary": "#0EA5E9",
+    "light": "#38BDF8",
+    "dark": "#0369A1"
+  },
+  "theme": "aspen"
+}
+```
+
+<Note>
+  All asset paths (logo, favicon) are relative to the root of your deployed site. Place your image files in a `/logo/` or `/public/` directory at the root of your repository and reference them with a leading `/`.
+</Note>

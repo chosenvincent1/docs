@@ -1,0 +1,289 @@
+---
+title: "Troubleshoot Common Accord Issues: Errors and Fixes"
+sidebarTitle: "Troubleshooting"
+description: "Fix the most common Accord issues: pages not found, broken navigation, deploy failures, custom domain errors, and local preview problems."
+---
+
+Even well-maintained documentation projects run into the occasional snag. This guide walks you through the most common issues Accord users encounter — from a page that stubbornly returns a 404 to a custom domain that won't resolve — with clear causes and step-by-step fixes for each one.
+
+<Note>
+  If you've worked through the relevant section below and your issue persists, our support team is ready to help. Reach out at [support@accord.site](mailto:support@accord.site) with your workspace name, a description of the problem, and any error messages you're seeing.
+</Note>
+
+---
+
+## Pages & Navigation
+
+<Accordion title="Page showing as 404 — file exists but can't be found">
+  **Cause:** Accord only serves pages that are explicitly listed in your `docs.json` navigation configuration. If you create a new `.mdx` file but don't add it to the `navigation` array, Accord won't include it in your site — even if the file is present in the repository.
+
+  **Fix:**
+
+  Open `docs.json` at the root of your repository and add the new page to the correct group under `navigation`. For example:
+
+  ```json
+  {
+    "navigation": [
+      {
+        "group": "Getting Started",
+        "pages": [
+          "introduction",
+          "quickstart",
+          "your-new-page"
+        ]
+      }
+    ]
+  }
+  ```
+
+  The value in the `pages` array is the **file path relative to your repo root, without the `.mdx` extension**. So a file at `guides/authentication.mdx` would be referenced as `"guides/authentication"`.
+
+  After updating `docs.json`, commit and push the change. Accord will rebuild your site and the page will become accessible.
+
+  <Tip>
+    Run `accord validate` in your project root to catch any files that are missing from navigation before you push:
+
+    ```bash
+    accord validate
+    ```
+  </Tip>
+</Accordion>
+
+<Accordion title="Broken links in sidebar — navigation entry doesn't match the file">
+  **Cause:** The string you've entered in the `pages` array in `docs.json` doesn't match the actual file path and name in your repository. This mismatch causes the sidebar link to render but lead nowhere (or to a 404).
+
+  Common mistakes include:
+
+  - Using a different casing (`Authentication` vs `authentication`)
+  - Including the `.mdx` extension in the navigation slug (`"guides/authentication.mdx"` instead of `"guides/authentication"`)
+  - Referencing a file that was renamed or moved without updating `docs.json`
+
+  **Fix:**
+
+  <Steps>
+    <Step title="Locate the affected entry in docs.json">
+      Open `docs.json` and find the navigation slug that produces the broken link.
+    </Step>
+    <Step title="Check the actual file path">
+      Confirm the exact path and filename of the corresponding `.mdx` file in your repository, paying attention to capitalization and directory structure.
+    </Step>
+    <Step title="Update docs.json to match">
+      Correct the slug so it matches the file path exactly (without the `.mdx` extension). For a file at `guides/authentication.mdx`:
+
+      ```json
+      "pages": ["guides/authentication"]
+      ```
+    </Step>
+    <Step title="Commit and redeploy">
+      Push your updated `docs.json`. Accord will rebuild the navigation on the next deployment.
+    </Step>
+  </Steps>
+</Accordion>
+
+---
+
+## Local Preview
+
+<Accordion title="Local preview not starting — accord dev fails or won't load">
+  **Cause:** The most common reasons the `accord dev` command fails are an outdated Accord CLI, an unsupported Node.js version, or a missing dependency installation step.
+
+  **Fix:**
+
+  Work through the following checks in order:
+
+  <Steps>
+    <Step title="Check your Node.js version">
+      Accord requires **Node.js 18 or later**. Run the following to check your version:
+
+      ```bash
+      node --version
+      ```
+
+      If you're on an older version, upgrade Node.js via [nodejs.org](https://nodejs.org) or using a version manager like `nvm`:
+
+      ```bash
+      nvm install 20
+      nvm use 20
+      ```
+    </Step>
+    <Step title="Update the Accord CLI">
+      Make sure you're running the latest CLI version:
+
+      ```bash
+      npm install -g accord-cli@latest
+      accord --version
+      ```
+    </Step>
+    <Step title="Install project dependencies">
+      If you've just cloned the repository, make sure dependencies are installed:
+
+      ```bash
+      npm install
+      ```
+    </Step>
+    <Step title="Start the dev server again">
+      ```bash
+      accord dev
+      ```
+
+      The local preview should now be available at `http://localhost:3000`.
+    </Step>
+  </Steps>
+
+  <Warning>
+    If you see a port conflict error (`EADDRINUSE: address already in use`), another process is already using port 3000. Stop that process or start Accord on a different port:
+
+    ```bash
+    accord dev --port 3001
+    ```
+  </Warning>
+</Accordion>
+
+---
+
+## Deployments
+
+<Accordion title="Changes not deploying — push succeeds but site doesn't update">
+  **Cause:** There are two common reasons a push to your repository doesn't trigger an Accord deployment:
+
+  1. **The Accord GitHub App is not installed** (or was uninstalled / had its permissions revoked) on the repository.
+  2. **Branch mismatch** — you pushed to a branch that isn't configured as your production branch in Accord.
+
+  **Fix:**
+
+  <Steps>
+    <Step title="Verify the GitHub App installation">
+      Go to **Settings → Integrations → GitHub** in your Accord dashboard and confirm that the app is installed and has access to your repository. If it shows as disconnected, click **Reconnect** and follow the authorization flow.
+    </Step>
+    <Step title="Check your production branch setting">
+      In **Settings → Deployments**, confirm which branch Accord is watching. If it says `main` but you pushed to `master` (or a feature branch), either update the setting to match your branch or push your changes to the correct branch.
+
+      ```bash
+      # Check which branch you're on
+      git branch --show-current
+
+      # Push to the correct branch
+      git push origin main
+      ```
+    </Step>
+    <Step title="Trigger a manual redeploy">
+      If the settings are correct but the deployment still didn't fire, trigger a manual redeploy from **Dashboard → Deployments → Redeploy** to rule out a transient webhook issue.
+    </Step>
+  </Steps>
+
+  <Tip>
+    You can inspect the full deployment log for any build in **Dashboard → Deployments**. Click a deployment entry to see detailed output, including any errors that occurred during the build.
+  </Tip>
+</Accordion>
+
+<Accordion title="Build validation errors — accord validate reports problems">
+  **Cause:** Accord runs a validation pass on every build to catch configuration errors, broken internal links, and malformed frontmatter before they reach production. If validation fails, the deployment is halted and no changes go live.
+
+  **Fix:**
+
+  Run `accord validate` locally to reproduce the errors before pushing:
+
+  ```bash
+  accord validate
+  ```
+
+  The command outputs a list of issues with file paths and line numbers. Common errors include:
+
+  | Error | Cause | Fix |
+  |---|---|---|
+  | `Missing required frontmatter: title` | `.mdx` file has no `title` field | Add `title: "Your Page Title"` to the frontmatter |
+  | `Page not in navigation` | File exists but isn't listed in `docs.json` | Add the page slug to the correct `navigation` group |
+  | `Broken internal link` | An `<a>` or `[text](href)` points to a slug that doesn't exist | Correct or remove the link |
+  | `Invalid docs.json` | `docs.json` contains a syntax error | Validate the JSON at [jsonlint.com](https://jsonlint.com) |
+
+  Fix each reported issue, then re-run `accord validate` until it exits cleanly before pushing to your production branch.
+</Accordion>
+
+---
+
+## Custom Domains
+
+<Accordion title="Custom domain not resolving — site shows an error or old content">
+  **Cause:** Custom domain issues almost always fall into one of two categories:
+
+  1. **DNS propagation is still in progress** — CNAME changes can take up to 48 hours to propagate globally, even if they appear correct in your DNS provider's dashboard.
+  2. **SSL certificate is still being provisioned** — Accord automatically requests a TLS certificate once your CNAME resolves, but this can take a few minutes after DNS propagates.
+
+  **Fix:**
+
+  <Steps>
+    <Step title="Confirm your CNAME record is correct">
+      In your DNS provider, verify that you have a `CNAME` record pointing to `hosting.accord.site`:
+
+      ```
+      Type:  CNAME
+      Name:  docs          (or @ for apex domains)
+      Value: hosting.accord.site
+      TTL:   3600
+      ```
+    </Step>
+    <Step title="Check propagation status">
+      Use `dig` or an online tool to see whether your CNAME has propagated:
+
+      ```bash
+      dig docs.yourcompany.com CNAME +short
+      ```
+
+      You should see `hosting.accord.site.` in the output. If you see your old value or nothing at all, propagation is still in progress — wait and check again in 30 minutes.
+    </Step>
+    <Step title="Check domain status in Accord">
+      In **Settings → Domains**, your domain should show a green **Active** badge once both DNS and SSL are confirmed. If it shows **Pending SSL**, the certificate is still being issued — this typically resolves within 10 minutes of DNS propagating.
+    </Step>
+    <Step title="Force a certificate recheck">
+      If the domain has been pointing correctly for more than an hour and SSL is still pending, click **Recheck** next to the domain in **Settings → Domains** to prompt Accord to retry certificate provisioning.
+    </Step>
+  </Steps>
+
+  <Warning>
+    Apex domains (e.g., `yourcompany.com` without a subdomain) require an `ALIAS` or `ANAME` record instead of a `CNAME`. Not all DNS providers support these record types. If yours doesn't, we recommend using a `www` or `docs` subdomain instead.
+  </Warning>
+</Accordion>
+
+---
+
+## Images & Assets
+
+<Accordion title="Images not loading — broken image placeholders on published pages">
+  **Cause:** Image load failures in Accord are almost always caused by one of two things:
+
+  1. **The image path in your MDX file is incorrect** — a typo, wrong directory, or a path that works locally but not in production.
+  2. **The image file is not in the `/public/` folder** — Accord only serves static assets (images, fonts, downloadable files) that live in the `/public/` directory at the root of your repository.
+
+  **Fix:**
+
+  <Steps>
+    <Step title="Move the image to the public/ folder">
+      Place your image inside the `/public/` directory. You can use subdirectories to keep things organized:
+
+      ```
+      /public/images/architecture-diagram.png
+      /public/images/screenshots/login-screen.png
+      ```
+    </Step>
+    <Step title="Reference the image with an absolute path">
+      In your `.mdx` file, reference images using a path that starts from `/public/` — but omit the `public` segment itself, since Accord serves that folder as the site root:
+
+      ```mdx
+      ![Architecture diagram](/images/architecture-diagram.png)
+      ```
+
+      Or using the `<img>` tag:
+
+      ```html
+      <img src="/images/screenshots/login-screen.png" alt="Login screen" />
+      ```
+    </Step>
+    <Step title="Check for case sensitivity">
+      File names on Linux-based build servers are **case-sensitive**. A file named `Logo.PNG` will not be found if your MDX references `/images/logo.png`. Ensure the path in your content exactly matches the file name, including extension casing.
+    </Step>
+  </Steps>
+
+  <Tip>
+    Run `accord dev` locally and open your browser's developer tools (Network tab) to quickly identify which image URLs are returning 404s and what paths are being requested.
+  </Tip>
+</Accordion>

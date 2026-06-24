@@ -1,0 +1,323 @@
+---
+title: "Callout Components: Notes, Tips, Warnings in Accord"
+sidebarTitle: "Callouts"
+description: "Use Note, Tip, Info, and Warning callouts in Accord to highlight important information, best practices, and critical alerts in your MDX pages."
+---
+
+Callout components let you pull important information out of the body text and give it a distinct visual treatment so readers can't miss it. Accord ships four semantic callout types — each with its own icon and colour — plus `<Steps>` for sequential workflows, `<Accordion>` for collapsible content, and `<Tabs>` for presenting alternatives side by side. All of these components are globally available in every `.mdx` file with no imports required.
+
+## Callout types
+
+Choose your callout based on the nature of the information you're communicating. Using the semantically correct type helps readers quickly calibrate how much attention they need to pay.
+
+| Component | When to use |
+|---|---|
+| `<Note>` | Supplementary context that is useful but not urgent |
+| `<Tip>` | A best practice, shortcut, or productivity hint |
+| `<Info>` | Neutral, factual information that clarifies a concept |
+| `<Warning>` | A potential footgun, breaking change, or action to avoid |
+
+### `<Note>`
+
+Use `<Note>` for supplementary information that adds context without implying any risk. It renders with a neutral blue treatment.
+
+````text
+<Note>
+  Accord rebuilds your docs site automatically whenever you push to the
+  branch configured in your project settings. Manual deploys are not
+  required for content-only changes.
+</Note>
+````
+
+**Rendered:**
+
+<Note>
+  Accord rebuilds your docs site automatically whenever you push to the
+  branch configured in your project settings. Manual deploys are not
+  required for content-only changes.
+</Note>
+
+### `<Tip>`
+
+Use `<Tip>` to share a best practice, a less-obvious feature, or a workflow shortcut that makes readers more productive.
+
+````text
+<Tip>
+  Run `accord dev` locally before pushing. The local preview catches broken
+  component syntax and missing `href` values before they reach your live site.
+</Tip>
+````
+
+**Rendered:**
+
+<Tip>
+  Run `accord dev` locally before pushing. The local preview catches broken
+  component syntax and missing `href` values before they reach your live site.
+</Tip>
+
+### `<Info>`
+
+Use `<Info>` to surface neutral, factual context — version numbers, platform requirements, or behaviour clarifications — that doesn't carry urgency or risk.
+
+````text
+<Info>
+  Accord supports MDX 2. Component syntax follows the JSX specification,
+  so boolean props can be written as `expandable` rather than
+  `expandable={true}`.
+</Info>
+````
+
+**Rendered:**
+
+<Info>
+  Accord supports MDX 2. Component syntax follows the JSX specification,
+  so boolean props can be written as `expandable` rather than
+  `expandable={true}`.
+</Info>
+
+### `<Warning>`
+
+Use `<Warning>` for actions that can cause data loss, breakage, or hard-to-reverse consequences. Reserve this callout for genuine risks so it retains its visual weight.
+
+````text
+<Warning>
+  Deleting a page from `docs.json` removes it from navigation immediately
+  after your next deploy. Any external links pointing to that URL will
+  return a 404. Set up a redirect in your project settings before removing
+  the page.
+</Warning>
+````
+
+**Rendered:**
+
+<Warning>
+  Deleting a page from `docs.json` removes it from navigation immediately
+  after your next deploy. Any external links pointing to that URL will
+  return a 404. Set up a redirect in your project settings before removing
+  the page.
+</Warning>
+
+---
+
+## Steps
+
+The `<Steps>` and `<Step>` components render a numbered, vertically connected sequence of instructions. They are ideal for onboarding flows, CLI setup guides, and any task where order matters.
+
+Each `<Step>` takes a `title` prop for its heading and accepts any MDX content — prose, code blocks, callouts, images — as its body.
+
+````text
+<Steps>
+  <Step title="Install the Accord CLI">
+    Install the CLI globally with your preferred package manager:
+
+    ```bash
+    npm install -g accord-cli
+    ```
+  </Step>
+  <Step title="Initialise your project">
+    From your repository root, run the initialisation command. It creates
+    a `docs.json` config file and a `docs/` folder with a starter page.
+
+    ```bash
+    accord init
+    ```
+  </Step>
+  <Step title="Start the local preview">
+    Spin up a hot-reloading preview at `http://localhost:3000`:
+
+    ```bash
+    accord dev
+    ```
+
+    <Tip>
+      The dev server watches all `.mdx` files and `docs.json`. Changes
+      to either reload the preview automatically.
+    </Tip>
+  </Step>
+  <Step title="Push and deploy">
+    Commit your changes and push to your configured deployment branch.
+    Accord picks up the push and publishes your site within seconds.
+
+    ```bash
+    git add . && git commit -m "docs: initial Accord setup"
+    git push origin main
+    ```
+  </Step>
+</Steps>
+````
+
+**Rendered:**
+
+<Steps>
+  <Step title="Install the Accord CLI">
+    Install the CLI globally with your preferred package manager:
+
+    ```bash
+    npm install -g accord-cli
+    ```
+  </Step>
+  <Step title="Initialise your project">
+    From your repository root, run the initialisation command. It creates
+    a `docs.json` config file and a `docs/` folder with a starter page.
+
+    ```bash
+    accord init
+    ```
+  </Step>
+  <Step title="Start the local preview">
+    Spin up a hot-reloading preview at `http://localhost:3000`:
+
+    ```bash
+    accord dev
+    ```
+
+    <Tip>
+      The dev server watches all `.mdx` files and `docs.json`. Changes
+      to either reload the preview automatically.
+    </Tip>
+  </Step>
+  <Step title="Push and deploy">
+    Commit your changes and push to your configured deployment branch.
+    Accord picks up the push and publishes your site within seconds.
+
+    ```bash
+    git add . && git commit -m "docs: initial Accord setup"
+    git push origin main
+    ```
+  </Step>
+</Steps>
+
+---
+
+## Accordion
+
+The `<Accordion>` component renders a collapsible panel with a clickable title row. It's perfect for FAQ sections, optional deep-dives, and reference material that would otherwise clutter a page if shown inline.
+
+The `title` prop sets the visible label on the collapsed row. Everything between the opening and closing tags is the body revealed on expand.
+
+````text
+<Accordion title="What happens if I delete docs.json?">
+  Accord requires `docs.json` to build your site. If the file is missing
+  from your repository's root, the build will fail and your previously
+  deployed site will remain live until the issue is resolved. Re-add the
+  file and push to trigger a successful build.
+</Accordion>
+
+<Accordion title="Can I use custom React components?">
+  Yes. Place your component files in the `components/` folder at your
+  repository root and import them at the top of any `.mdx` page:
+
+  ```mdx
+  import { PricingTable } from '../components/PricingTable'
+
+  <PricingTable plan="pro" />
+  ```
+
+  Custom components are bundled at build time and fully supported in
+  Accord's MDX pipeline.
+</Accordion>
+````
+
+**Rendered:**
+
+<Accordion title="What happens if I delete docs.json?">
+  Accord requires `docs.json` to build your site. If the file is missing
+  from your repository's root, the build will fail and your previously
+  deployed site will remain live until the issue is resolved. Re-add the
+  file and push to trigger a successful build.
+</Accordion>
+
+<Accordion title="Can I use custom React components?">
+  Yes. Place your component files in the `components/` folder at your
+  repository root and import them at the top of any `.mdx` page:
+
+  ```mdx
+  import { PricingTable } from '../components/PricingTable'
+
+  <PricingTable plan="pro" />
+  ```
+
+  Custom components are bundled at build time and fully supported in
+  Accord's MDX pipeline.
+</Accordion>
+
+---
+
+## Tabs
+
+The `<Tabs>` and `<Tab>` components let you present multiple versions of the same content — different programming languages, operating systems, or user roles — without duplicating your page structure. Each `<Tab>` requires a `title` prop that appears as the clickable label.
+
+````text
+<Tabs>
+  <Tab title="macOS / Linux">
+    Open a terminal and run:
+
+    ```bash
+    curl -sSL https://get.accord.dev | bash
+    ```
+
+    The installer adds the `accord` binary to `/usr/local/bin` and
+    verifies the installation automatically.
+  </Tab>
+  <Tab title="Windows">
+    Download and run the installer from the
+    [Accord releases page](https://github.com/accord/accord/releases).
+
+    Alternatively, install via Winget:
+
+    ```powershell
+    winget install Accord.AccordCLI
+    ```
+  </Tab>
+  <Tab title="Docker">
+    Pull the official image and mount your docs directory:
+
+    ```bash
+    docker run --rm -v $(pwd):/docs -p 3000:3000 accord/accord dev
+    ```
+
+    The preview will be available at `http://localhost:3000`.
+  </Tab>
+</Tabs>
+````
+
+**Rendered:**
+
+<Tabs>
+  <Tab title="macOS / Linux">
+    Open a terminal and run:
+
+    ```bash
+    curl -sSL https://get.accord.dev | bash
+    ```
+
+    The installer adds the `accord` binary to `/usr/local/bin` and
+    verifies the installation automatically.
+  </Tab>
+  <Tab title="Windows">
+    Download and run the installer from the
+    [Accord releases page](https://github.com/accord/accord/releases).
+
+    Alternatively, install via Winget:
+
+    ```powershell
+    winget install Accord.AccordCLI
+    ```
+  </Tab>
+  <Tab title="Docker">
+    Pull the official image and mount your docs directory:
+
+    ```bash
+    docker run --rm -v $(pwd):/docs -p 3000:3000 accord/accord dev
+    ```
+
+    The preview will be available at `http://localhost:3000`.
+  </Tab>
+</Tabs>
+
+<Note>
+  The active tab selection is not persisted across page navigations. If you
+  want users to set a global language preference that persists site-wide,
+  use a `<CodeGroup>` inside your code sections — see the
+  [Code Blocks](/components/code) page for details.
+</Note>

@@ -1,0 +1,283 @@
+---
+title: "Accord FAQ: Common Questions About Docs and the API"
+sidebarTitle: "FAQ"
+description: "Answers to the most common questions about Accord — pricing, publishing, custom domains, Git workflow, team access, API usage, and more."
+---
+
+Whether you're just getting started with Accord or scaling your documentation across a growing team, you probably have questions. This page collects the most frequently asked questions from Accord users, organized by topic so you can quickly find exactly what you need.
+
+## General
+
+<Accordion title="What is Accord, and who is it for?">
+  Accord is a modern documentation and collaboration platform that helps teams create, organize, and publish knowledge — from API references and developer guides to internal handbooks and product changelogs.
+
+  Accord is built for:
+
+  - **Engineering teams** documenting APIs, SDKs, and internal systems
+  - **Product teams** writing user-facing help centers and release notes
+  - **Startups and scaleups** that need professional docs without a dedicated writing team
+  - **Enterprises** that require fine-grained access control, custom domains, and version management
+
+  If you've ever wrestled with a wiki that became unmaintainable or a CMS that wasn't designed for technical writing, Accord was made for you.
+</Accordion>
+
+<Accordion title="Is Accord free to use?">
+  Yes — Accord offers a **free tier** that includes unlimited pages, one published site, and community support. It's ideal for open-source projects, personal portfolios, and small teams getting started.
+
+  Paid plans unlock additional features:
+
+  | Feature | Free | Pro | Enterprise |
+  |---|---|---|---|
+  | Published sites | 1 | 5 | Unlimited |
+  | Custom domains | ✗ | ✓ | ✓ |
+  | Private docs | ✗ | ✓ | ✓ |
+  | Team roles | ✗ | ✓ | ✓ |
+  | SSO / SAML | ✗ | ✗ | ✓ |
+  | Priority support | ✗ | ✓ | ✓ |
+
+  You can upgrade, downgrade, or cancel at any time from your **Settings → Billing** page.
+</Accordion>
+
+<Accordion title="How is Accord different from writing docs in a wiki or CMS?">
+  Wikis and general-purpose CMSs are built for flexibility, but that flexibility often becomes a liability for documentation teams. Accord is purpose-built for docs, which means:
+
+  - **Git-native workflow** — your content lives in a repository, so every change is versioned, reviewable, and reversible.
+  - **Developer-friendly components** — use `<CodeBlock>`, `<Tabs>`, `<Steps>`, and other components designed for technical writing, not blog posts.
+  - **Instant search** — every Accord site ships with full-text search out of the box, no plugins or third-party services required.
+  - **No layout busywork** — Accord's structured navigation model means your sidebar, headers, and breadcrumbs stay consistent automatically.
+  - **Collaboration without chaos** — pull request previews let teammates review doc changes the same way they review code, before anything goes live.
+
+  The result is documentation that stays accurate, looks professional, and scales with your product.
+</Accordion>
+
+---
+
+## Publishing & Workflow
+
+<Accordion title="How do I publish changes?">
+  Accord publishes from your connected Git repository. When you push a commit to your configured **production branch** (typically `main`), Accord automatically detects the change, builds your site, and deploys it — no manual steps required.
+
+  Here's the typical workflow:
+
+  <Steps>
+    <Step title="Edit your content">
+      Make changes to your `.mdx` files locally or directly in the GitHub editor.
+    </Step>
+    <Step title="Commit and push">
+      Push your changes to the production branch:
+
+      ```bash
+      git add .
+      git commit -m "docs: update authentication guide"
+      git push origin main
+      ```
+    </Step>
+    <Step title="Wait for the build">
+      Accord detects the push and triggers a build. You'll see the build status in your **Accord dashboard → Deployments** tab, usually completing within 30–60 seconds.
+    </Step>
+    <Step title="Your changes are live">
+      Once the build succeeds, your updated content is immediately available at your published URL.
+    </Step>
+  </Steps>
+
+  <Tip>
+    You can also trigger a manual redeploy from the dashboard at any time — useful if you've updated environment variables or site settings without a code change.
+  </Tip>
+</Accordion>
+
+<Accordion title="Can I preview changes before they go live?">
+  Yes. Accord automatically generates a **preview deployment** for every pull request opened against your production branch. Each preview gets a unique URL (for example, `https://preview-pr-42.accord.site`) that you can share with reviewers.
+
+  Preview deployments are:
+
+  - **Isolated** — they don't affect your live site in any way.
+  - **Automatic** — no configuration needed; they appear as a status check on the pull request.
+  - **Ephemeral** — they are deleted 7 days after the pull request is merged or closed.
+
+  You can also run a local preview while writing to see exactly how your content renders before committing:
+
+  ```bash
+  accord dev
+  ```
+
+  This starts a local server at `http://localhost:3000` with live reload enabled.
+</Accordion>
+
+<Accordion title="Does Accord support versioning?">
+  Yes. Accord supports **multi-version documentation**, allowing you to maintain separate content trees for different releases of your product.
+
+  To enable versioning, define your versions in `docs.json`:
+
+  ```json
+  {
+    "versions": [
+      { "name": "v2 (latest)", "slug": "v2" },
+      { "name": "v1", "slug": "v1" }
+    ]
+  }
+  ```
+
+  Each version maps to a separate folder in your repository (e.g., `/v2/` and `/v1/`). Accord renders a version switcher in the top navigation automatically.
+
+  <Note>
+    Versioning is available on **Pro and Enterprise plans**. On the Free tier, you can maintain a single version of your docs.
+  </Note>
+</Accordion>
+
+---
+
+## Team & Access
+
+<Accordion title="How do I invite teammates?">
+  You can invite teammates to your Accord workspace directly from the dashboard:
+
+  <Steps>
+    <Step title="Open your workspace settings">
+      Navigate to **Settings → Team** in the Accord dashboard.
+    </Step>
+    <Step title="Enter an email address">
+      Type the email address of the person you want to invite and select their role (Viewer, Editor, or Admin).
+    </Step>
+    <Step title="Send the invitation">
+      Click **Send Invite**. Your teammate will receive an email with a link to join your workspace. The invite expires after 72 hours.
+    </Step>
+  </Steps>
+
+  Invited users must have (or create) an Accord account to accept the invitation. There is no limit to the number of teammates on the Pro or Enterprise plan.
+</Accordion>
+
+<Accordion title="Can I make my docs private?">
+  Yes. Accord supports **private documentation sites** on Pro and Enterprise plans. A private site requires authentication before any content is accessible.
+
+  You can configure access in two ways:
+
+  - **Invite-only** — only users you've explicitly added to your workspace can view the docs.
+  - **Password protection** — anyone with the shared password can view the site, without needing an Accord account.
+
+  For Enterprise customers, Accord also supports **SSO / SAML** so your team can log in using your existing identity provider (Okta, Azure AD, Google Workspace, etc.).
+
+  <Warning>
+    Private docs are **not** available on the Free tier. If you're currently on a free plan and need to restrict access, upgrade to Pro from **Settings → Billing**.
+  </Warning>
+</Accordion>
+
+<Accordion title="What roles are available?">
+  Accord uses three workspace roles to control what teammates can see and do:
+
+  | Role | Can view | Can edit content | Can manage settings | Can invite/remove members | Can delete workspace |
+  |---|---|---|---|---|---|
+  | **Viewer** | ✓ | ✗ | ✗ | ✗ | ✗ |
+  | **Editor** | ✓ | ✓ | ✗ | ✗ | ✗ |
+  | **Admin** | ✓ | ✓ | ✓ | ✓ | ✓ |
+
+  - **Viewers** are ideal for stakeholders or external collaborators who need to read drafts but shouldn't make changes.
+  - **Editors** are your content contributors — writers, engineers, and product managers who actively maintain the docs.
+  - **Admins** have full control over the workspace, including billing, integrations, and team membership.
+
+  You can change a teammate's role at any time from **Settings → Team**.
+</Accordion>
+
+---
+
+## Customization & Domains
+
+<Accordion title="Can I use my own domain?">
+  Yes. You can configure a custom domain for your Accord site on Pro and Enterprise plans. Once set up, your docs will be served from a URL like `docs.yourcompany.com` instead of the default `yourworkspace.accord.site`.
+
+  To add a custom domain:
+
+  <Steps>
+    <Step title="Add the domain in your dashboard">
+      Go to **Settings → Domains**, enter your desired domain (e.g., `docs.yourcompany.com`), and click **Add Domain**.
+    </Step>
+    <Step title="Create a CNAME record">
+      In your DNS provider's dashboard, add a `CNAME` record pointing your subdomain to `hosting.accord.site`:
+
+      ```
+      Type:  CNAME
+      Name:  docs
+      Value: hosting.accord.site
+      TTL:   3600
+      ```
+    </Step>
+    <Step title="Wait for propagation">
+      DNS changes can take anywhere from a few minutes to 48 hours to propagate globally. Accord will automatically provision an SSL certificate once it detects the CNAME is resolving correctly.
+    </Step>
+  </Steps>
+
+  <Tip>
+    You can check propagation status using a tool like [dnschecker.org](https://dnschecker.org) or by running `dig docs.yourcompany.com CNAME` in your terminal.
+  </Tip>
+</Accordion>
+
+<Accordion title="How do I change my site's colors or theme?">
+  Accord lets you customize your site's look and feel through the `docs.json` configuration file at the root of your repository. You can change your primary color, logo, favicon, and font.
+
+  Here's a minimal theme configuration:
+
+  ```json
+  {
+    "name": "Your Company Docs",
+    "logo": {
+      "light": "/logo/light.svg",
+      "dark": "/logo/dark.svg"
+    },
+    "favicon": "/favicon.png",
+    "colors": {
+      "primary": "#0F172A",
+      "light": "#38BDF8",
+      "dark": "#0284C7"
+    },
+    "font": {
+      "headings": { "family": "Inter" },
+      "body": { "family": "Inter" }
+    }
+  }
+  ```
+
+  Place your logo and favicon files in the `/public/` folder at the root of your repository. Changes to `docs.json` take effect on the next deployment.
+
+  <Tip>
+    Use your brand's primary color for `colors.primary`. Accord automatically generates accessible hover and focus states from this value, so you only need to define one color to get a fully themed site.
+  </Tip>
+</Accordion>
+
+---
+
+## API & Integrations
+
+<Accordion title="Is there an API?">
+  Yes. Accord provides a **REST API** that lets you programmatically manage your workspace, trigger deployments, retrieve page metadata, and more. This is useful for automating documentation workflows in CI/CD pipelines or integrating Accord with internal tooling.
+
+  To authenticate, generate an API key from **Settings → API Keys** and pass it in the `Authorization` header:
+
+  ```bash
+  curl https://api.accord.dev/v1/deployments \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json"
+  ```
+
+  The API returns standard JSON responses and uses conventional HTTP status codes. Full API reference documentation is available at [the API Reference](/api/introduction).
+
+  <Note>
+    API access is available on **Pro and Enterprise plans**. Free-tier workspaces cannot generate API keys.
+  </Note>
+</Accordion>
+
+<Accordion title="What integrations does Accord support?">
+  Accord integrates with the tools your team already uses:
+
+  | Integration | What it does |
+  |---|---|
+  | **GitHub / GitLab / Bitbucket** | Sync content, trigger deployments, and generate PR preview links |
+  | **Slack** | Receive deployment notifications and build failure alerts in your chosen channel |
+  | **Segment / PostHog** | Track page views and search queries for your documentation site |
+  | **Intercom** | Surface your Accord docs inside Intercom's help center widget |
+  | **Zapier** | Connect Accord deployment events to thousands of other apps |
+
+  You can enable and configure integrations from **Settings → Integrations** in your dashboard. Each integration has its own setup guide linked directly from the integrations page.
+
+  <Tip>
+    If you need an integration that isn't listed here, use the Accord API to build your own — or reach out to the team at [support@accord.site](mailto:support@accord.site) to request it.
+  </Tip>
+</Accordion>

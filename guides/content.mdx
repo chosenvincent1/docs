@@ -1,0 +1,265 @@
+---
+title: "Creating and Managing MDX Pages in Your Accord Docs"
+sidebarTitle: "Content"
+description: "Learn how to create, edit, and organize MDX pages in Accord. Add frontmatter, structure headings, embed components, and keep your docs up to date."
+---
+
+Every page in Accord is an MDX file — a superset of Markdown that lets you write prose and embed interactive components side by side. Whether you're documenting an API, writing a how-to guide, or building an internal knowledge base, understanding how to create and manage these files is the foundation of working with Accord.
+
+## Creating a New MDX Page
+
+Accord maps your file system directly to your site's URL structure. A file at `guides/authentication.mdx` becomes the page at `/guides/authentication`. Keeping your file names lowercase, hyphen-separated, and descriptive makes your URLs clean and predictable.
+
+<Steps>
+  <Step title="Create the file">
+    Add a new `.mdx` file inside the appropriate directory in your repository. Use lowercase letters and hyphens — no spaces or special characters.
+
+    ```
+    docs/
+    ├── guides/
+    │   ├── authentication.mdx   ← new page
+    │   └── content.mdx
+    ├── api-reference/
+    │   └── overview.mdx
+    └── index.mdx
+    ```
+  </Step>
+  <Step title="Add frontmatter">
+    Open the file and add a frontmatter block at the very top. This tells Accord the page title, sidebar label, and meta description.
+  </Step>
+  <Step title="Write your content">
+    Below the frontmatter, write your page body using Markdown and Accord components.
+  </Step>
+  <Step title="Register the page in docs.json">
+    Add the file path (without the `.mdx` extension) to the `navigation` object in your `docs.json`. The page won't appear in the sidebar until you do this.
+  </Step>
+</Steps>
+
+<Note>
+  You can nest directories as deeply as you like, but try to keep it to two or three levels. Deeply nested paths are harder to navigate and harder to remember.
+</Note>
+
+## Frontmatter Fields
+
+Frontmatter is a YAML block enclosed in `---` delimiters at the top of every MDX file. Accord reads these fields to build your sidebar, set page metadata, and configure optional display behavior.
+
+### Required Fields
+
+| Field | Type | Purpose |
+|---|---|---|
+| `title` | string | The `<h1>` heading and browser tab title for the page. Keep it under 60 characters. |
+| `description` | string | The meta description shown in search results and link previews. Aim for 130–155 characters. |
+
+### Optional Fields
+
+| Field | Type | Purpose |
+|---|---|---|
+| `sidebarTitle` | string | A shorter label for the sidebar when `title` is long. One to three words is ideal. |
+| `icon` | string | A [Lucide](https://lucide.dev) icon name displayed next to the sidebar label (e.g., `"book-open"`). |
+| `mode` | string | Set to `"wide"` to remove the right-side table of contents and use the full page width. |
+
+```yaml
+---
+title: "Setting Up OAuth 2.0 Authentication"
+sidebarTitle: "OAuth 2.0"
+description: "Configure OAuth 2.0 for your Accord site to let users sign in with GitHub, Google, or any custom provider."
+icon: "lock"
+mode: "wide"
+---
+```
+
+## Writing Markdown Content
+
+Accord supports the full CommonMark Markdown spec. Below are the most common patterns you'll use day to day.
+
+### Headings
+
+Use `##` for top-level sections and `###` for subsections. Avoid using `#` inside the page body — Accord automatically renders your frontmatter `title` as the `<h1>`.
+
+```markdown
+## Getting Started
+
+### Prerequisites
+
+### Installation
+```
+
+### Lists
+
+```markdown
+Unordered list:
+- Item one
+- Item two
+  - Nested item
+
+Ordered list:
+1. First step
+2. Second step
+3. Third step
+```
+
+### Tables
+
+```markdown
+| Column A | Column B | Column C |
+|----------|----------|----------|
+| Value 1  | Value 2  | Value 3  |
+| Value 4  | Value 5  | Value 6  |
+```
+
+### Links
+
+```markdown
+[Relative link to another page](/guides/navigation)
+[External link](https://example.com)
+```
+
+<Tip>
+  Use relative links (starting with `/`) for internal pages. This keeps links working correctly if you ever move your docs to a custom domain.
+</Tip>
+
+## Embedding Accord Components
+
+One of Accord's most powerful features is that your MDX pages can include rich interactive components directly in the content. You don't need to import anything — all Accord components are globally available.
+
+### Cards
+
+Use `<Card>` and `<CardGroup>` to create visual navigation blocks or feature highlights.
+
+````text
+<CardGroup cols={2}>
+  <Card title="Authentication" icon="lock" href="/guides/authentication">
+    Set up OAuth, API keys, and SSO for your users.
+  </Card>
+  <Card title="Webhooks" icon="webhook" href="/guides/webhooks">
+    Receive real-time event notifications in your app.
+  </Card>
+</CardGroup>
+````
+
+### Callouts
+
+Callouts draw attention to important information without interrupting the flow of your content.
+
+````text
+<Note>This is a neutral informational note.</Note>
+
+<Tip>This is a helpful best-practice tip.</Tip>
+
+<Warning>This is a warning about something that could go wrong.</Warning>
+
+<Info>This is a general informational callout.</Info>
+````
+
+### Code Blocks
+
+Always include a language tag after the opening triple-backtick. Accord uses it for syntax highlighting.
+
+````mdx
+```bash
+npm install @accord/sdk
+```
+
+```typescript
+import { AccordClient } from "@accord/sdk";
+
+const client = new AccordClient({ apiKey: process.env.ACCORD_API_KEY });
+```
+````
+
+### Grouped Code Blocks
+
+Use `<CodeGroup>` to show the same example in multiple languages or package managers.
+
+````text
+<CodeGroup>
+  ```bash npm
+  npm install @accord/sdk
+  ```
+
+  ```bash yarn
+  yarn add @accord/sdk
+  ```
+
+  ```bash pnpm
+  pnpm add @accord/sdk
+  ```
+</CodeGroup>
+````
+
+### Accordions
+
+Use `<Accordion>` for optional detail that would otherwise clutter the main flow.
+
+````text
+<Accordion title="What happens if I skip this step?">
+  Skipping this step means your users won't receive email confirmations.
+  You can always come back and configure it later from the dashboard.
+</Accordion>
+````
+
+## Updating and Deleting Pages
+
+**To update a page**, edit the MDX file in your repository and commit the change. Accord redeploys automatically when you push to your configured branch (usually `main`).
+
+**To rename a page**, rename the file and update any internal links pointing to the old path. Also update the entry in `docs.json` so the sidebar stays in sync.
+
+**To delete a page**, remove the MDX file from your repository and remove its entry from the `navigation` array in `docs.json`. If other pages link to the deleted page, update those links to avoid broken references.
+
+<Warning>
+  Deleting a page removes it immediately on the next deploy. If the page has inbound links from external sites or search engines, consider adding a redirect in your `docs.json` `redirects` array before removing the file.
+</Warning>
+
+## Minimal MDX Page Example
+
+Here is a complete, minimal MDX page that demonstrates every element covered in this guide — frontmatter, prose, a callout, and a code block.
+
+````text
+---
+title: "Connecting to the Accord API"
+sidebarTitle: "API Connection"
+description: "Authenticate and make your first request to the Accord REST API using your API key and the official SDK."
+icon: "plug"
+---
+
+The Accord API lets you programmatically manage pages, users, and site
+settings. Before making any requests, you need a valid API key from
+your workspace dashboard.
+
+<Note>
+  API keys are scoped to a single workspace. If you belong to multiple
+  workspaces, generate a separate key for each one.
+</Note>
+
+## Installation
+
+Install the official Accord SDK for your preferred package manager.
+
+<CodeGroup>
+  ```bash npm
+  npm install @accord/sdk
+  ```
+
+  ```bash yarn
+  yarn add @accord/sdk
+  ```
+</CodeGroup>
+
+## Making Your First Request
+
+```typescript
+import { AccordClient } from "@accord/sdk";
+
+const client = new AccordClient({
+  apiKey: process.env.ACCORD_API_KEY,
+});
+
+const pages = await client.pages.list();
+console.log(pages);
+```
+
+## Next Steps
+
+- [Explore the full API reference](/api-reference/overview)
+- [Learn about authentication methods](/guides/authentication)
+````

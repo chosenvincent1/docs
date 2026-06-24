@@ -1,0 +1,174 @@
+---
+title: "Deployments API: Trigger and Monitor Documentation Builds"
+sidebarTitle: "Deployments"
+description: "Use the Deployments API to trigger a new documentation build and poll for its status. Automate publishing as part of your CI/CD pipeline."
+---
+
+The Deployments API lets you trigger a new documentation build and track it through to completion. This is the programmatic equivalent of clicking **Deploy** in the Accord dashboard. You can integrate these two endpoints into any CI/CD pipeline — for example, triggering a deployment after merging a pull request that updates your content, then polling until the build succeeds before marking the pipeline green.
+
+---
+
+## Trigger a Deployment
+
+Starts a new documentation build. Accord queues the build immediately and begins processing it as soon as capacity is available. The response returns the deployment's `id` and initial `status`, which you can then poll using the GET endpoint below.
+
+```
+POST /deployments
+```
+
+This endpoint requires a Bearer token with the `deploy` scope.
+
+### Example Request
+
+```bash
+curl -X POST https://api.accord.dev/v1/deployments \
+  -H "Authorization: Bearer sk_live_a1b2c3d4e5f6g7h8i9j0" \
+  -H "Content-Type: application/json"
+```
+
+### Example Response
+
+```json
+{
+  "id": "dep_07kz1m4n8p2q5r6s3t0w",
+  "status": "queued",
+  "createdAt": "2024-05-11T11:30:00Z"
+}
+```
+
+### Response Fields
+
+<ResponseField name="id" type="string">
+  Unique identifier for the deployment. Use this to poll for status with `GET /deployments/{id}`.
+</ResponseField>
+
+<ResponseField name="status" type="string">
+  The initial status of the deployment. Always `queued` immediately after creation.
+</ResponseField>
+
+<ResponseField name="createdAt" type="string">
+  ISO 8601 timestamp of when the deployment was created.
+</ResponseField>
+
+### Error Cases
+
+| Status | Cause |
+|--------|-------|
+| `401` | Missing or invalid Bearer token. |
+| `403` | API key lacks the `deploy` scope. |
+| `429` | Rate limit exceeded. Wait before triggering another deployment. |
+
+---
+
+## Get Deployment Status
+
+Returns the current status and metadata for a specific deployment. Poll this endpoint after triggering a build to find out when it completes — or whether it fails.
+
+```
+GET /deployments/{id}
+```
+
+### Path Parameter
+
+<ParamField path="id" type="string" required>
+  The unique deployment ID returned by `POST /deployments`.
+</ParamField>
+
+### Example Request
+
+```bash
+curl https://api.accord.dev/v1/deployments/dep_07kz1m4n8p2q5r6s3t0w \
+  -H "Authorization: Bearer sk_live_a1b2c3d4e5f6g7h8i9j0"
+```
+
+### Example Response
+
+```json
+{
+  "id": "dep_07kz1m4n8p2q5r6s3t0w",
+  "status": "success",
+  "createdAt": "2024-05-11T11:30:00Z",
+  "finishedAt": "2024-05-11T11:30:47Z",
+  "url": "https://docs.yourproject.accord.dev"
+}
+```
+
+### Response Fields
+
+<ResponseField name="id" type="string">
+  Unique identifier for the deployment.
+</ResponseField>
+
+<ResponseField name="status" type="string">
+  Current build status. One of: `queued`, `building`, `success`, or `failed`.
+</ResponseField>
+
+<ResponseField name="createdAt" type="string">
+  ISO 8601 timestamp of when the deployment was triggered.
+</ResponseField>
+
+<ResponseField name="finishedAt" type="string">
+  ISO 8601 timestamp of when the build finished. `null` if the build is still in progress.
+</ResponseField>
+
+<ResponseField name="url" type="string">
+  The live URL of the deployed documentation. Only present when `status` is `success`.
+</ResponseField>
+
+### Error Cases
+
+| Status | Cause |
+|--------|-------|
+| `401` | Missing or invalid Bearer token. |
+| `403` | API key lacks the `deploy` scope. |
+| `404` | No deployment found with the given ID. |
+
+---
+
+## Polling Until Completion
+
+A typical CI/CD integration triggers a deployment, then polls `GET /deployments/{id}` in a loop until the `status` field is either `success` or `failed`. The following shell script demonstrates this pattern:
+
+```bash
+#!/usr/bin/env bash
+
+API_KEY="sk_live_a1b2c3d4e5f6g7h8i9j0"
+BASE_URL="https://api.accord.dev/v1"
+
+# Trigger a new deployment
+DEPLOY_RESPONSE=$(curl -s -X POST "$BASE_URL/deployments" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "Content-Type: application/json")
+
+DEPLOY_ID=$(echo "$DEPLOY_RESPONSE" | grep -o '"id":"[^"]*"' | cut -d'"' -f4)
+echo "Deployment triggered: $DEPLOY_ID"
+
+# Poll until complete
+while true; do
+  STATUS_RESPONSE=$(curl -s "$BASE_URL/deployments/$DEPLOY_ID" \
+    -H "Authorization: Bearer $API_KEY")
+
+  STATUS=$(echo "$STATUS_RESPONSE" | grep -o '"status":"[^"]*"' | cut -d'"' -f4)
+  echo "Status: $STATUS"
+
+  if [ "$STATUS" = "success" ]; then
+    URL=$(echo "$STATUS_RESPONSE" | grep -o '"url":"[^"]*"' | cut -d'"' -f4)
+    echo "Deployment succeeded. Live at: $URL"
+    exit 0
+  elif [ "$STATUS" = "failed" ]; then
+    echo "Deployment failed."
+    exit 1
+  fi
+
+  # Wait 5 seconds before the next poll
+  sleep 5
+done
+```
+
+Typical builds complete within 30–60 seconds. Use a polling interval of at least 5 seconds to avoid hitting rate limits.
+
+---
+
+<Note>
+**Prefer webhooks for production pipelines.** Polling works well for simple scripts, but if you are integrating deployments into a production CI/CD system, consider using Accord webhooks instead. Webhooks push a `deployment.finished` event to your endpoint the moment a build completes, eliminating the need to poll. See the [Integrations configuration guide](/configuration/integrations) to set up a deployment webhook.
+</Note>

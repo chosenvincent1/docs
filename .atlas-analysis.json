@@ -1,0 +1,99 @@
+{
+  "projectType": "saas",
+  "projectName": "Accord",
+  "projectDescription": "A modern documentation and collaboration platform that helps teams create, organize, and share knowledge with ease.",
+  "theme": "luma",
+  "primaryColor": "#6366F1",
+  "lightColor": "#818CF8",
+  "darkColor": "#4F46E5",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "concepts"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/content",
+              "guides/navigation",
+              "guides/branding",
+              "guides/collaboration"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/settings",
+              "configuration/custom-domain",
+              "configuration/integrations"
+            ]
+          },
+          {
+            "group": "Components",
+            "pages": [
+              "components/overview",
+              "components/callouts",
+              "components/code",
+              "components/media"
+            ]
+          },
+          {
+            "group": "Help",
+            "pages": [
+              "help/faq",
+              "help/troubleshooting"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api/introduction",
+              "api/authentication"
+            ]
+          },
+          {
+            "group": "Endpoints",
+            "pages": [
+              "api/pages",
+              "api/deployments",
+              "api/search"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "MDX-based documentation pages with rich component library",
+    "Customizable branding with themes, colors, and logos",
+    "Built-in search across all documentation content",
+    "Git-based workflow for version-controlled docs",
+    "Custom domain support",
+    "Team collaboration and access controls",
+    "API for programmatic content management",
+    "AI-assisted writing and editing tools"
+  ],
+  "publicApiSurface": [
+    "GET /pages — list all pages",
+    "GET /pages/{slug} — retrieve a page by slug",
+    "POST /pages — create a new page",
+    "PUT /pages/{slug} — update an existing page",
+    "DELETE /pages/{slug} — delete a page",
+    "POST /deployments — trigger a new deployment",
+    "GET /deployments/{id} — get deployment status",
+    "GET /search?q={query} — search documentation content"
+  ]
+}

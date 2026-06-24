@@ -1,0 +1,309 @@
+---
+title: "Pages API: Create, Read, Update, and Delete Doc Pages"
+sidebarTitle: "Pages"
+description: "REST endpoints for managing Accord documentation pages. List all pages, fetch by slug, create with MDX content, update, and delete via the API."
+---
+
+The Pages API is the core of the Accord REST API. It lets you manage every documentation page in your project — listing all pages, fetching the full content of a specific page, creating new pages with MDX, making partial or full updates, and deleting pages you no longer need. All five endpoints follow standard REST conventions and require a valid Bearer token with at least the `read` scope (or `write` scope for mutating operations).
+
+---
+
+## List All Pages
+
+Retrieves a summary of every page in your project. Use this endpoint to get slugs and metadata without fetching full content.
+
+```
+GET /pages
+```
+
+### Example Request
+
+```bash
+curl https://api.accord.dev/v1/pages \
+  -H "Authorization: Bearer sk_live_a1b2c3d4e5f6g7h8i9j0"
+```
+
+### Example Response
+
+```json
+[
+  {
+    "id": "pg_01hx9k2m3n4p5q6r7s8t9u",
+    "slug": "getting-started",
+    "title": "Getting Started",
+    "status": "published",
+    "updatedAt": "2024-05-10T14:22:31Z"
+  },
+  {
+    "id": "pg_02hx9k2m3n4p5q6r7s8t9u",
+    "slug": "authentication",
+    "title": "Authentication",
+    "status": "published",
+    "updatedAt": "2024-05-09T08:05:17Z"
+  }
+]
+```
+
+### Response Fields
+
+<ResponseField name="id" type="string">
+  Unique identifier for the page.
+</ResponseField>
+
+<ResponseField name="slug" type="string">
+  URL-safe identifier used to retrieve, update, or delete the page.
+</ResponseField>
+
+<ResponseField name="title" type="string">
+  The page's display title.
+</ResponseField>
+
+<ResponseField name="status" type="string">
+  Publication status: `draft` or `published`.
+</ResponseField>
+
+<ResponseField name="updatedAt" type="string">
+  ISO 8601 timestamp of the last update.
+</ResponseField>
+
+### Error Cases
+
+| Status | Cause |
+|--------|-------|
+| `401` | Missing or invalid Bearer token. |
+| `403` | API key lacks the `read` scope. |
+
+---
+
+## Get a Page by Slug
+
+Retrieves the full content and metadata of a single page identified by its slug.
+
+```
+GET /pages/{slug}
+```
+
+### Path Parameter
+
+<ParamField path="slug" type="string" required>
+  The slug of the page to retrieve (for example, `getting-started`).
+</ParamField>
+
+### Example Request
+
+```bash
+curl https://api.accord.dev/v1/pages/getting-started \
+  -H "Authorization: Bearer sk_live_a1b2c3d4e5f6g7h8i9j0"
+```
+
+### Example Response
+
+```json
+{
+  "id": "pg_01hx9k2m3n4p5q6r7s8t9u",
+  "slug": "getting-started",
+  "title": "Getting Started",
+  "content": "---\ntitle: \"Getting Started\"\n---\n\nWelcome to Accord! This guide walks you through...",
+  "status": "published",
+  "updatedAt": "2024-05-10T14:22:31Z"
+}
+```
+
+### Response Fields
+
+<ResponseField name="id" type="string">
+  Unique identifier for the page.
+</ResponseField>
+
+<ResponseField name="slug" type="string">
+  The page's URL slug.
+</ResponseField>
+
+<ResponseField name="title" type="string">
+  The page's display title.
+</ResponseField>
+
+<ResponseField name="content" type="string">
+  The full MDX source content of the page.
+</ResponseField>
+
+<ResponseField name="status" type="string">
+  Publication status: `draft` or `published`.
+</ResponseField>
+
+<ResponseField name="updatedAt" type="string">
+  ISO 8601 timestamp of the last update.
+</ResponseField>
+
+### Error Cases
+
+| Status | Cause |
+|--------|-------|
+| `401` | Missing or invalid Bearer token. |
+| `403` | API key lacks the `read` scope. |
+| `404` | No page exists with the given slug. |
+
+---
+
+## Create a Page
+
+Creates a new documentation page. You provide the slug, title, MDX content, and an optional publication status. Returns the newly created page object with a `201 Created` status.
+
+```
+POST /pages
+```
+
+### Request Body
+
+<ParamField body="slug" type="string" required>
+  A unique, URL-safe identifier for the page (for example, `api-reference`). Must not already exist in your project.
+</ParamField>
+
+<ParamField body="title" type="string" required>
+  The display title shown in the sidebar and browser tab.
+</ParamField>
+
+<ParamField body="content" type="string" required>
+  The full MDX source for the page, including any frontmatter.
+</ParamField>
+
+<ParamField body="status" type="string">
+  Publication status. Accepted values: `draft` (default) or `published`. Pages with `draft` status are not included in search results or public navigation.
+</ParamField>
+
+### Example Request
+
+```bash
+curl -X POST https://api.accord.dev/v1/pages \
+  -H "Authorization: Bearer sk_live_a1b2c3d4e5f6g7h8i9j0" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "slug": "webhooks",
+    "title": "Webhooks",
+    "content": "---\ntitle: \"Webhooks\"\n---\n\nAccord can send webhook events to a URL you specify...",
+    "status": "draft"
+  }'
+```
+
+### Example Response
+
+```json
+{
+  "id": "pg_03hx9k2m3n4p5q6r7s8t9u",
+  "slug": "webhooks",
+  "title": "Webhooks",
+  "content": "---\ntitle: \"Webhooks\"\n---\n\nAccord can send webhook events to a URL you specify...",
+  "status": "draft",
+  "updatedAt": "2024-05-11T09:41:02Z"
+}
+```
+
+### Error Cases
+
+| Status | Cause |
+|--------|-------|
+| `400` | Missing required fields, or the slug already exists in your project. |
+| `401` | Missing or invalid Bearer token. |
+| `403` | API key lacks the `write` scope. |
+
+---
+
+## Update a Page
+
+Updates an existing page identified by its slug. You can send any combination of fields — only the fields you include are changed. Omitted fields retain their current values.
+
+```
+PUT /pages/{slug}
+```
+
+### Path Parameter
+
+<ParamField path="slug" type="string" required>
+  The slug of the page to update.
+</ParamField>
+
+### Request Body
+
+<ParamField body="title" type="string">
+  New display title for the page.
+</ParamField>
+
+<ParamField body="content" type="string">
+  Updated MDX source content for the page.
+</ParamField>
+
+<ParamField body="status" type="string">
+  Updated publication status: `draft` or `published`.
+</ParamField>
+
+### Example Request
+
+```bash
+curl -X PUT https://api.accord.dev/v1/pages/webhooks \
+  -H "Authorization: Bearer sk_live_a1b2c3d4e5f6g7h8i9j0" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "status": "published"
+  }'
+```
+
+### Example Response
+
+```json
+{
+  "id": "pg_03hx9k2m3n4p5q6r7s8t9u",
+  "slug": "webhooks",
+  "title": "Webhooks",
+  "content": "---\ntitle: \"Webhooks\"\n---\n\nAccord can send webhook events to a URL you specify...",
+  "status": "published",
+  "updatedAt": "2024-05-11T10:05:44Z"
+}
+```
+
+### Error Cases
+
+| Status | Cause |
+|--------|-------|
+| `400` | Invalid field value (for example, an unrecognised `status`). |
+| `401` | Missing or invalid Bearer token. |
+| `403` | API key lacks the `write` scope. |
+| `404` | No page exists with the given slug. |
+
+---
+
+## Delete a Page
+
+Permanently deletes a page from your project. This action cannot be undone. On success, the API returns `204 No Content` with an empty body.
+
+```
+DELETE /pages/{slug}
+```
+
+### Path Parameter
+
+<ParamField path="slug" type="string" required>
+  The slug of the page to delete.
+</ParamField>
+
+### Example Request
+
+```bash
+curl -X DELETE https://api.accord.dev/v1/pages/webhooks \
+  -H "Authorization: Bearer sk_live_a1b2c3d4e5f6g7h8i9j0"
+```
+
+### Example Response
+
+```
+HTTP/1.1 204 No Content
+```
+
+No response body is returned on a successful delete.
+
+### Error Cases
+
+| Status | Cause |
+|--------|-------|
+| `401` | Missing or invalid Bearer token. |
+| `403` | API key lacks the `write` scope. |
+| `404` | No page exists with the given slug. |

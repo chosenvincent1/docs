@@ -1,0 +1,245 @@
+---
+title: "Structuring Sidebar Navigation in Your Accord Site"
+sidebarTitle: "Navigation"
+description: "Organize your Accord documentation with tabs, groups, and pages in docs.json. Learn best practices for a clear, scannable sidebar structure."
+---
+
+The navigation configuration in `docs.json` is the skeleton of your Accord site. It controls what appears in the sidebar, how pages are grouped, and whether your site has multiple top-level tabs. Getting this structure right early makes your docs easier to maintain and easier for readers to explore.
+
+## The Navigation Object in docs.json
+
+Your `docs.json` file lives at the root of your repository. The `navigation` key inside it accepts an array of **tabs**. Each tab contains an array of **groups**, and each group contains an array of **pages**.
+
+```
+navigation
+└── tabs[]
+    └── tab
+        └── groups[]
+            └── group
+                └── pages[]  ← file paths (no .mdx extension)
+```
+
+<Tabs>
+  <Tab title="Tabs">
+    Tabs appear as top-level navigation items — usually rendered as a horizontal bar above the sidebar. Use tabs when your docs serve meaningfully different audiences or purposes, such as a "Guides" section and an "API Reference" section.
+
+    ```json
+    {
+      "tab": "Guides",
+      "groups": []
+    }
+    ```
+  </Tab>
+  <Tab title="Groups">
+    Groups are collapsible sections inside a tab's sidebar. They have a label and contain an ordered list of page paths.
+
+    ```json
+    {
+      "group": "Getting Started",
+      "pages": [
+        "quickstart",
+        "guides/content",
+        "guides/navigation"
+      ]
+    }
+    ```
+  </Tab>
+  <Tab title="Pages">
+    Pages are bare file paths relative to your repository root, written without the `.mdx` extension. The order you list them is the order they appear in the sidebar.
+
+    ```json
+    "pages": [
+      "guides/content",
+      "guides/navigation",
+      "guides/branding"
+    ]
+    ```
+  </Tab>
+</Tabs>
+
+## Adding a New Page to an Existing Group
+
+When you create a new MDX file, it won't appear in the sidebar until you register it in `docs.json`. The process is straightforward.
+
+<Steps>
+  <Step title="Create your MDX file">
+    Add the new file to your repository. For example: `guides/custom-domain.mdx`.
+  </Step>
+  <Step title="Open docs.json">
+    Find the `navigation` array and locate the group where the new page belongs.
+  </Step>
+  <Step title="Add the page path">
+    Insert the file path (without `.mdx`) into the `pages` array at the position where you want it to appear.
+
+    ```json
+    {
+      "group": "Guides",
+      "pages": [
+        "guides/content",
+        "guides/navigation",
+        "guides/branding",
+        "guides/custom-domain"
+      ]
+    }
+    ```
+  </Step>
+  <Step title="Commit and push">
+    Save `docs.json`, commit both the new MDX file and the updated config, and push. Accord will redeploy and the page will appear in the sidebar.
+  </Step>
+</Steps>
+
+<Note>
+  If you forget to add the page to `docs.json`, the page is still accessible via its direct URL — it just won't appear in the sidebar navigation.
+</Note>
+
+## Creating a New Group
+
+Adding a new group lets you introduce a new section to the sidebar without adding a whole new tab.
+
+<Steps>
+  <Step title="Decide on a group label">
+    Choose a short, descriptive label. One to three words works best — for example, "Integrations", "Security", or "Advanced".
+  </Step>
+  <Step title="Add the group object to the correct tab">
+    Insert a new group object into the `groups` array of the tab where it belongs.
+
+    ```json
+    {
+      "tab": "Documentation",
+      "groups": [
+        {
+          "group": "Getting Started",
+          "pages": ["quickstart", "installation"]
+        },
+        {
+          "group": "Integrations",
+          "pages": [
+            "integrations/github",
+            "integrations/slack"
+          ]
+        }
+      ]
+    }
+    ```
+  </Step>
+  <Step title="Create the MDX files">
+    Make sure every path listed in `pages` has a corresponding `.mdx` file in your repository.
+  </Step>
+</Steps>
+
+## Adding Tabs for Multi-Section Sites
+
+Tabs work well when your documentation has two or more distinct top-level areas with different audiences — for instance, a "Guides" section for developers getting started and an "API Reference" section for engineers integrating your API.
+
+<Steps>
+  <Step title="Add a new tab object">
+    Insert a new object into the top-level `navigation` array. Give it a `tab` label and an empty `groups` array to start.
+
+    ```json
+    {
+      "navigation": [
+        { "tab": "Guides", "groups": [] },
+        { "tab": "API Reference", "groups": [] }
+      ]
+    }
+    ```
+  </Step>
+  <Step title="Populate the groups">
+    Add group objects inside each tab's `groups` array, just as you would for a single-tab site.
+  </Step>
+  <Step title="Move existing pages if needed">
+    If you're splitting an existing single-tab site into multiple tabs, move the relevant page paths from your old groups into the correct new tab.
+  </Step>
+</Steps>
+
+<Tip>
+  Anchor your API Reference tab with an overview page as its first item. Readers landing on the tab for the first time will have a clear entry point rather than being dropped into the middle of a reference list.
+</Tip>
+
+## Best Practices for Sidebar Structure
+
+A well-structured sidebar helps readers find what they need quickly and understand how your docs are organized at a glance.
+
+<Accordion title="Keep groups short and scannable">
+  Aim for five to eight pages per group. If a group grows beyond ten pages, consider splitting it into two groups with more specific labels. Readers shouldn't have to scroll to see an entire group.
+</Accordion>
+
+<Accordion title="Limit nesting depth">
+  Accord supports groups within tabs, but it does not render infinitely nested subgroups in the sidebar. Keep your structure flat: one level of tabs, one level of groups, and then pages. Deeply nested structures are harder to scan and harder to maintain.
+</Accordion>
+
+<Accordion title="Lead with the most important pages">
+  Put the pages your readers need most at the top of each group. A "Quickstart" or "Overview" page should almost always be first. Don't bury the entry point at the bottom of a long list.
+</Accordion>
+
+<Accordion title="Use consistent, parallel labels">
+  If one group uses verb-first labels ("Configuring OAuth", "Setting Up Webhooks"), keep that pattern across the same tab. Mixing styles ("OAuth Configuration" and "Setting Up Webhooks") makes the sidebar feel inconsistent.
+</Accordion>
+
+<Accordion title="Match sidebar labels to page titles">
+  The `sidebarTitle` frontmatter field lets you use a shorter label in the sidebar while keeping a longer, descriptive `title` on the page itself. Use this to avoid truncation without sacrificing clarity.
+</Accordion>
+
+## Full docs.json Navigation Example
+
+The example below shows a complete `navigation` block for a two-tab site — a "Documentation" tab with three groups and an "API Reference" tab with two groups.
+
+```json
+{
+  "name": "Accord Docs",
+  "navigation": [
+    {
+      "tab": "Documentation",
+      "groups": [
+        {
+          "group": "Getting Started",
+          "pages": [
+            "index",
+            "quickstart",
+            "installation"
+          ]
+        },
+        {
+          "group": "Guides",
+          "pages": [
+            "guides/content",
+            "guides/navigation",
+            "guides/branding",
+            "guides/collaboration"
+          ]
+        },
+        {
+          "group": "Configuration",
+          "pages": [
+            "configuration/custom-domain",
+            "configuration/redirects",
+            "configuration/analytics"
+          ]
+        }
+      ]
+    },
+    {
+      "tab": "API Reference",
+      "groups": [
+        {
+          "group": "Overview",
+          "pages": [
+            "api-reference/index",
+            "api-reference/authentication",
+            "api-reference/errors"
+          ]
+        },
+        {
+          "group": "Endpoints",
+          "pages": [
+            "api-reference/pages/list",
+            "api-reference/pages/create",
+            "api-reference/pages/update",
+            "api-reference/pages/delete"
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
