@@ -7,10 +7,10 @@
     "light": "#818CF8",
     "dark": "#4F46E5"
   },
-  "favicon": "/favicon.svg",
+  "favicon": "/favicon.png",
   "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "light": "/logo/light.png",
+    "dark": "/logo/dark.png"
   },
   "navbar": {
     "links": [
@@ -21,79 +21,92 @@
     ],
     "primary": {
       "type": "button",
-      "label": "Get Started",
-      "href": "/quickstart"
+      "label": "Sign in",
+      "href": "https://app.accord.com/login"
     }
   },
   "navigation": {
-    "tabs": [
+    "groups": [
       {
-        "tab": "Documentation",
-        "groups": [
-          {
-            "group": "Get Started",
-            "pages": [
-              "introduction",
-              "quickstart",
-              "concepts"
-            ]
-          },
-          {
-            "group": "Guides",
-            "pages": [
-              "guides/content",
-              "guides/navigation",
-              "guides/branding",
-              "guides/collaboration"
-            ]
-          },
-          {
-            "group": "Configuration",
-            "pages": [
-              "configuration/settings",
-              "configuration/custom-domain",
-              "configuration/integrations"
-            ]
-          },
-          {
-            "group": "Components",
-            "pages": [
-              "components/overview",
-              "components/callouts",
-              "components/code",
-              "components/media"
-            ]
-          },
-          {
-            "group": "Help",
-            "pages": [
-              "help/faq",
-              "help/troubleshooting"
-            ]
-          }
+        "group": "Get started",
+        "icon": "rocket",
+        "pages": [
+          "introduction",
+          "quickstart",
+          "create-account",
+          "workspace-setup",
+          "meeting-audio-access"
         ]
       },
       {
-        "tab": "API Reference",
-        "groups": [
+        "group": "Dashboard",
+        "icon": "chart-bar",
+        "pages": [
+          "dashboard/overview",
+          "dashboard/analytics",
+          "dashboard/needs-attention",
+          "dashboard/recent-activity"
+        ]
+      },
+      {
+        "group": "Meetings",
+        "icon": "video",
+        "pages": [
+          "meetings/how-meetings-work",
+          "meetings/transcriptions",
+          "meetings/meeting-notes",
+          "meetings/action-items-and-tasks",
+          "meetings/reviewing-and-approving-tasks"
+        ]
+      },
+      {
+        "group": "Calendar",
+        "icon": "calendar",
+        "pages": [
+          "calendar/connect-calendar",
+          "calendar/meeting-sync",
+          "calendar/calendar-settings"
+        ]
+      },
+      {
+        "group": "Integrations",
+        "icon": "plug",
+        "pages": [
+          "integrations/overview",
+          "integrations/jira",
+          "integrations/asana",
+          "integrations/disconnect-integration"
+        ]
+      },
+      {
+        "group": "Account and settings",
+        "icon": "user-circle",
+        "pages": [
+          "account-and-settings/profile",
+          "account-and-settings/notifications",
+          "account-and-settings/switch-accounts"
+        ]
+      },
+      {
+        "group": "Help",
+        "icon": "info-circle",
+        "pages": [
+          "help/faq",
           {
-            "group": "Overview",
+            "group": "Troubleshooting",
+            "expanded": false,
             "pages": [
-              "api/introduction",
-              "api/authentication"
-            ]
-          },
-          {
-            "group": "Endpoints",
-            "pages": [
-              "api/pages",
-              "api/deployments",
-              "api/search"
+              "help/troubleshooting/transcription-failed",
+              "help/troubleshooting/calendar-not-syncing",
+              "help/troubleshooting/jira-connection-issues",
+              "help/troubleshooting/asana-connection-issues",
+              "help/troubleshooting/meeting-audio-not-detected"
             ]
           }
         ]
       }
     ]
+
   },
   "footer": {
     "socials": {
