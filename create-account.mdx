@@ -1,80 +1,102 @@
 ---
-title: "Create an Accord account"
+title: "Create an Verbels account"
 sidebarTitle: "Create account"
-description: "Sign up for Accord with Google and get your workspace ready in under a minute."
+description: "Sign up with Google, set up your workspace, and allow meeting audio access in under two minutes."
 ---
 
-Accord uses Google sign-in for every account. This page covers how to sign up, what Google data Accord reads, and what to do if you used the wrong account.
+Creating an Verbels account takes three steps: sign in with Google, set up your workspace, and allow meeting audio access. Everything happens in a single flow.
 
 ## Sign up with Google
 
-Go to [app.accord.dev](https://app.accord.dev) and click **Continue with Google.**
+Go to [app.verbels.dev](https://app.verbels.dev) and click **Continue with Google.**
 
 <Frame>
-  ![Accord sign-in screen with the Continue with Google button](/images/get-started/sign-in.png)
+  ![Verbels sign-in screen with the Continue with Google button](/images/get-started/sign-in.png)
 </Frame>
 
-Pick the Google account you want to use. Accord creates your workspace immediately and takes you to the setup screen.
+Pick the Google account you want to use. Verbels creates your workspace immediately and moves you to workspace setup.
 
-## Why Google sign-in only
+### Why Google sign-in only
 
-Accord works with your Google Calendar to find meetings and join them automatically. Signing in with Google is what makes that possible without a separate connection step.
+Verbels works with your Google Calendar to find meetings and join them automatically. Signing in with Google is what makes that possible without a separate connection step.
 
 Email and password sign-up is not supported. Microsoft and Outlook calendar support is on the roadmap.
 
-## What Accord reads from your Google account
+### What Verbels reads from your Google account
 
-Accord asks for three permissions when you sign in.
+Verbels asks for three permissions when you sign in.
 
-- **Basic profile.** Your name, email, and profile photo. Used to identify you in the workspace and on meeting transcripts.
-- **Calendar read access.** Accord reads upcoming meetings to know which calls to join. Accord does not edit, create, or delete events.
-- **Meeting audio.** Granted separately during onboarding, not at sign-in. Covered in [meeting audio access](/get-started/meeting-audio-access).
+- **Basic profile.** Your name, email, and profile photo. Verbels uses these to identify you in the workspace and on meeting transcripts.
+- **Calendar read access.** Verbels reads upcoming meetings to know which calls to join. Verbels does not edit, create, or delete events.
+- **Meeting audio.** Granted in the third step below, not at sign-in.
 
 You can review and revoke these permissions anytime from your [Google account permissions page](https://myaccount.google.com/permissions).
 
-## Pick the right Google account
+### Pick the right Google account
 
-Sign in with the Google account that owns the calendar you want Accord to read.
+Sign in with the Google account that owns the calendar you want Verbels to read.
 
-If you have a personal Gmail and a work Google account, the work one is usually what you want. Accord will only join meetings on the calendar tied to the account you signed up with.
+If you have a personal Gmail and a work Google account, the work one is usually what you want. Verbels only joins meetings on the calendar tied to the account you signed up with.
 
 <Warning>
-  You can't change the Google account linked to an Accord workspace after signup. If you sign in with the wrong account, the fix is to sign out and create a new workspace with the right one.
+  You can't change the Google account linked to an Verbels workspace after signup. If you sign in with the wrong account, sign out and create a new workspace with the right one.
 </Warning>
 
-## Switching accounts during signup
+## Set up your workspace
 
-If you realize you picked the wrong Google account on the workspace setup screen, click **Switch account** in the "Signed in as" section.
+Next, Verbels shows the workspace setup screen. You pick your role and choose which meetings Verbels should join.
 
 <Frame>
-  ![Workspace setup screen highlighting the Switch account button](/images/get-started/switch-account.png)
+  ![Workspace setup screen with role selection and meeting join preferences](/images/get-started/workspace-setup.png)
 </Frame>
 
-Accord signs you out and returns you to the Google picker so you can choose a different account.
+### Pick your role
 
-## After signup
+Your role tells Verbels what kind of meetings you run and what kind of tasks to expect.
 
-Once you sign in, Accord walks you through three setup steps.
+A product manager's standup produces different action items than a sales rep's discovery call. Verbels uses your role to tune how it reads the conversation and what it flags as a task.
 
-<Steps>
-  <Step title="Set up your workspace">
-    Pick your role and choose which meetings Accord should join. See [workspace setup](/get-started/workspace-setup).
-  </Step>
-  <Step title="Allow meeting audio access">
-    Grant microphone permission so Accord can transcribe your calls. See [meeting audio access](/get-started/meeting-audio-access).
-  </Step>
-  <Step title="Connect your calendar">
-    Authorize Accord to read your Google Calendar from the dashboard. See [connect your calendar](/calendar/connect-calendar).
-  </Step>
-</Steps>
+The available roles are Product Manager, Engineer, Designer, Founder / CEO, Freelancer, Human Resource, Marketing, Sales, and Other. Pick the one that matches what you do day to day. If nothing fits, pick **Other.**
 
-## What's next
+### Choose which meetings Verbels joins
+
+This setting controls whether Verbels shows up to your meetings automatically. You have three options.
+
+- **All meetings on my calendar.** Verbels joins every meeting, including ones you were invited to but didn't organize. Pick this if most of your meetings produce tasks worth tracking.
+- **Only meetings I'm hosting.** Verbels joins meetings you organized. It skips meetings someone else invited you to. This is the safest default for most people.
+- **Don't join automatically (manual only).** Verbels doesn't join anything until you add it to a meeting yourself. Pick this if you want full control over which calls get recorded.
+
+<Tip>
+  If you're not sure, pick **Only meetings I'm hosting.** You can change this later in settings, and it avoids surprising your guests with a bot in meetings they didn't expect.
+</Tip>
+
+Click **Continue** to save your workspace.
+
+## Allow meeting audio access
+
+The last step is granting microphone access so Verbels can listen to and transcribe your meetings.
+
+<Frame>
+  ![Meeting audio access screen with the Enable microphone access button](/images/get-started/audio-access.png)
+</Frame>
+
+Click **Allow Verbels to access meeting audio**, then **Enable microphone access.** Your browser will ask for permission. Click **Allow.**
+
+Verbels only listens during meetings on your calendar. Nothing is recorded outside of scheduled calls, and you can turn access off anytime in settings.
+
+If you want to test the dashboard first without granting audio access, click **Skip for now.** You'll land on the dashboard, but Verbels can't transcribe meetings or extract tasks until you enable audio.
+
+Click **Continue** to finish setup and open your dashboard.
+
+## What happens next
+
+Once you land on the dashboard, you'll see a **Get started** checklist with four steps. The first two (audio access and calendar connection) will already be checked if you completed the full flow above. The remaining two are enabling transcription and connecting a workflow tool like Jira or Asana.
 
 <CardGroup cols={2}>
-  <Card title="Set up your workspace" icon="settings" href="/get-started/workspace-setup">
-    Pick your role and meeting join preferences.
+  <Card title="Connect your calendar" icon="calendar" href="/calendar/connect-calendar">
+    Choose which meetings Verbels joins automatically.
   </Card>
-  <Card title="Quickstart" icon="rocket" href="/quickstart">
-    The fastest path from sign-up to a transcribed meeting.
+  <Card title="Connect Jira or Asana" icon="plug" href="/integrations/overview">
+    Send approved tasks into your project management tool.
   </Card>
 </CardGroup>

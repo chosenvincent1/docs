@@ -1,196 +1,50 @@
 ---
-title: "Integrating Accord with GitHub, Slack, and Analytics"
+title: "Integrations overview"
 sidebarTitle: "Overview"
-description: "Connect Accord to GitHub for automatic deploys, Slack for publish notifications, and analytics tools to track how readers engage with your documentation."
+description: "How Verbels sends approved tasks to Jira, Asana, and other workflow tools."
 ---
 
-Accord is built to fit into the tools your team already uses. You can connect your GitHub repository to trigger automatic deployments on every push, wire up Slack so your team gets notified the moment new docs go live, add an analytics provider to understand how readers navigate your content, and register a webhook endpoint to power custom automations. This guide covers every available integration and shows you exactly how to configure each one.
+Integrations are how Verbels gets tasks out of your dashboard and into the tools your team already works in. Without one connected, tasks stay in Verbels. Nobody's tracker gets updated. Nobody sees the work.
 
----
+## How it works
 
-## GitHub Integration
+Verbels runs through the same flow every time.
 
-Connecting Accord to GitHub turns every `git push` into a documentation deployment. When you push to your repository's default branch, Accord detects the change, rebuilds your site, and publishes the updated content — no manual deploy step required.
+1. A meeting ends. Verbels transcribes the audio and pulls out action items.
+2. Each task lands in your dashboard with an assignee.
+3. You review the tasks, edit anything that needs cleanup, and approve the ones ready to go.
+4. Approved tasks sync to your connected workflow tool. Everything else stays in Verbels.
 
-<Steps>
+Nothing leaves Verbels automatically. Approval is the trigger.
 
-<Step title="Install the Accord GitHub App">
-  Open the Accord dashboard and navigate to **Settings → Integrations → GitHub**. Click **Install GitHub App**. You'll be redirected to GitHub, where you can grant Accord access to your organization or personal account.
-</Step>
+## Available integrations
 
-<Step title="Select your documentation repository">
-  After installation, GitHub redirects you back to the Accord dashboard. Use the **Repository** dropdown to select the repository that contains your `docs.json` and content files. You can connect one repository per Accord project.
-</Step>
+Verbels currently supports two workflow tools.
 
-<Step title="Choose your default branch">
-  By default, Accord deploys from the `main` branch. If your primary branch has a different name — such as `master` or `docs` — update the **Branch** field accordingly and click **Save**.
+<CardGroup cols={2}>
+  <Card title="Jira" icon="plug" href="/integrations/jira">
+    Send approved tasks to a Jira project as issues.
+  </Card>
+  <Card title="Asana" icon="plug" href="/integrations/asana">
+    Send approved tasks to an Asana project.
+  </Card>
+</CardGroup>
 
-  From this point forward, every push to the selected branch triggers an automatic deployment. Pull request previews are also created automatically for every open PR, giving reviewers a live preview URL before merging.
+More integrations are on the way.
 
-  <Tip>
-    Pull request preview URLs follow the pattern `https://preview-{pr-number}.accord.dev/{your-site}`. You can share these links with stakeholders for review before merging content changes.
-  </Tip>
-</Step>
+## What syncs and what doesn't
 
-</Steps>
+Only approved tasks reach your workflow tool. Here's what carries over and what stays behind.
 
-<Note>
-  To enable the **Edit on GitHub** button on each page (via the `contextual` block in `docs.json`), the GitHub integration must be active and the repository must be public or have read access granted to the Accord App.
-</Note>
+- **Task title.** Becomes the issue title or task name in your workflow tool.
+- **Assignee.** Carries over if Verbels can match the person to a user in your workflow tool. If it can't, the task syncs unassigned.
+- **Meeting context.** The meeting name, date, and a link back to the transcript are added to the task description.
+- **Priority.** Maps to the closest equivalent in your workflow tool.
 
----
+Edits made after a task syncs don't flow back to Verbels. If you rename or reassign a task in Jira, it doesn't update in Verbels. Treat the sync as one-way.
 
-## Slack Integration
+## Who can connect and disconnect
 
-The Slack integration posts a message to a channel of your choice each time Accord successfully deploys your documentation site. This keeps your whole team informed without anyone having to check the dashboard manually.
+Only the workspace owner can connect or disconnect an integration. Other members of the workspace can approve tasks and see synced results, but they can't change which tools are connected.
 
-<Steps>
-
-<Step title="Connect your Slack workspace">
-  In the Accord dashboard, go to **Settings → Integrations → Slack** and click **Connect Slack**. You'll be prompted to authorize the Accord Slack app for your workspace. You must be a Slack workspace admin or have permission to install apps.
-</Step>
-
-<Step title="Choose a notification channel">
-  After authorization, use the **Channel** dropdown to select where deploy notifications should appear. Most teams use a dedicated `#docs` or `#deployments` channel. Click **Save** to confirm.
-</Step>
-
-<Step title="Confirm with a test notification">
-  Click **Send Test Notification** to post a sample message to your chosen channel. The message will confirm the integration is working and show you the format of real deploy notifications.
-</Step>
-
-</Steps>
-
-A typical Slack deploy notification looks like this:
-
-```
-✅ Accord deployment succeeded
-Project:  Acme Docs
-Branch:   main
-Commit:   feat: add API reference for /users endpoint (a3f92c1)
-URL:      https://docs.acme.com
-Time:     2024-11-14 at 09:32 UTC
-```
-
----
-
-## Analytics
-
-Accord supports Google Analytics 4 and Fathom Analytics out of the box. Add your tracking ID to `docs.json` and Accord injects the tracking snippet on every page automatically.
-
-### Google Analytics 4
-
-<ParamField path="analytics.ga4.measurementId" type="string">
-  Your GA4 Measurement ID, found in the Google Analytics dashboard under **Admin → Data Streams → your stream → Measurement ID**. It follows the format `G-XXXXXXXXXX`.
-</ParamField>
-
-```json docs.json
-"analytics": {
-  "ga4": {
-    "measurementId": "G-XXXXXXXXXX"
-  }
-}
-```
-
-### Fathom Analytics
-
-<ParamField path="analytics.fathom.siteId" type="string">
-  Your Fathom Site ID, found in the Fathom dashboard under **Settings → Sites**. It is a short alphanumeric string such as `ABCDE123`.
-</ParamField>
-
-```json docs.json
-"analytics": {
-  "fathom": {
-    "siteId": "ABCDE123"
-  }
-}
-```
-
-<Note>
-  You can configure both providers simultaneously if you need to run them in parallel during a migration. Accord includes both snippets when both keys are present.
-</Note>
-
-<Tip>
-  Fathom is a privacy-friendly, GDPR-compliant analytics platform that doesn't use cookies or collect personally identifiable information — a great choice if you want analytics without a cookie consent banner.
-</Tip>
-
----
-
-## Webhooks
-
-Webhooks let you react to Accord events in your own systems — trigger a Slack bot, sync a changelog, invalidate a cache, or kick off a downstream workflow whenever your documentation changes.
-
-<Steps>
-
-<Step title="Register your webhook endpoint">
-  In the Accord dashboard, navigate to **Settings → Integrations → Webhooks** and click **Add Webhook**. Enter the HTTPS URL of the endpoint you want Accord to call. Accord sends a `POST` request to this URL on every deploy event.
-</Step>
-
-<Step title="Choose the events to subscribe to">
-  Select which events should trigger your webhook. Available events are:
-
-  | Event                  | Description                                         |
-  | ---------------------- | --------------------------------------------------- |
-  | `deployment.success`   | Fires when a deployment completes successfully      |
-  | `deployment.failed`    | Fires when a deployment fails                       |
-  | `page.published`       | Fires when an individual page is published          |
-
-  You can subscribe to one, some, or all events per webhook endpoint.
-</Step>
-
-<Step title="Secure your endpoint with a secret">
-  Click **Generate Secret** to create a signing secret. Accord includes an `X-Accord-Signature` header on every request — a HMAC-SHA256 hash of the request body signed with your secret. Verify this signature in your server to confirm requests are genuinely from Accord and have not been tampered with.
-</Step>
-
-</Steps>
-
-### Webhook Payload
-
-Every webhook `POST` request carries a JSON body with the following shape:
-
-```json
-{
-  "event": "deployment.success",
-  "timestamp": "2024-11-14T09:32:07Z",
-  "deployment": {
-    "id": "dep_01HFZQKR8T3NVXYW4CBMD6G9P2",
-    "status": "success",
-    "url": "https://docs.acme.com"
-  },
-  "site": {
-    "id": "site_01HFZQH4PBMW2JXNA7KRE0D5V1",
-    "name": "Acme Docs"
-  }
-}
-```
-
-<ParamField path="event" type="string">
-  The event type. One of `deployment.success`, `deployment.failed`, or `page.published`.
-</ParamField>
-
-<ParamField path="timestamp" type="string">
-  ISO 8601 UTC timestamp of when the event was fired.
-</ParamField>
-
-<ParamField path="deployment.id" type="string">
-  A unique identifier for this deployment, prefixed with `dep_`.
-</ParamField>
-
-<ParamField path="deployment.status" type="string">
-  The outcome of the deployment. Either `"success"` or `"failed"`.
-</ParamField>
-
-<ParamField path="deployment.url" type="string">
-  The public URL of your documentation site after the deployment. For failed deployments, this is the URL of the last successful deploy.
-</ParamField>
-
-<ParamField path="site.id" type="string">
-  The unique identifier for the Accord site that triggered this event.
-</ParamField>
-
-<ParamField path="site.name" type="string">
-  The display name of the Accord site, as set in `docs.json`.
-</ParamField>
-
-<Warning>
-  Always verify the `X-Accord-Signature` header before processing a webhook payload. Skipping this check leaves your endpoint vulnerable to spoofed requests.
-</Warning>
+This keeps the setup simple and avoids two people connecting different Jira projects to the same workspace.

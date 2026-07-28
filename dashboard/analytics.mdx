@@ -1,0 +1,43 @@
+---
+title: "Analytics"
+sidebarTitle: "Analytics"
+description: "What each analytics tile on the dashboard means and how Verbels counts it."
+---
+
+The **Key analytics** section on your dashboard shows four tiles. Each tile answers a specific question about how Verbels is working for you. Here's what each one means and how the numbers are counted.
+
+## Tasks extracted
+
+**Tasks extracted** shows how many action items Verbels has pulled from your meetings.
+
+Every time a meeting ends and Verbels processes the transcript, it reads through the conversation and picks out things someone agreed to do. Each of those becomes a task. The number on this tile is the running total across every meeting Verbels has processed for your workspace.
+
+This count includes tasks whether or not you've reviewed or approved them yet. A task shows up here the moment Verbels extracts it, before you decide what to do with it.
+
+## Tasks synced
+
+**Tasks synced** shows how many extracted tasks made it into your workflow tool.
+
+A task is counted as synced only after you approve it and it lands in Jira, Asana, or whichever workflow tool you've connected. Tasks you rejected, deleted, or haven't reviewed yet don't count here.
+
+If you see a big gap between tasks extracted and tasks synced, that usually means one of two things. Either you have a backlog of tasks waiting for review, or you haven't connected a workflow tool yet. The **Needs your attention** section on your dashboard will tell you which.
+
+## Transcriptions
+
+**Transcriptions** shows how many audio files Verbels has processed, along with the average meeting length.
+
+Each meeting Verbels joins produces one audio file. Once Verbels finishes transcribing it, the file counts toward this number. Meetings that failed to transcribe or are still processing don't count until they finish successfully.
+
+The average meeting length underneath is calculated across all your transcribed meetings. It's a useful signal for how much time your team spends in calls each week.
+
+## Upcoming meetings
+
+**Upcoming meetings** shows how many meetings you have scheduled for today and how many of those Verbels will join.
+
+The main number counts everything on your calendar for the day, whether Verbels will join or not. The line underneath ("2 eligible for Verbels to join") tells you how many match the join preference you set during workspace setup.
+
+For example, if you have three meetings today but you chose "Only meetings I'm hosting," Verbels might only be eligible to join one or two of them. The rest will still show in the count but Verbels will skip them.
+
+## When the numbers reset
+
+The counts on these tiles don't reset. They're lifetime totals for your workspace, starting from the day you signed up. If you want to see how things trended over the last week or month, that's not something the dashboard tiles show today.

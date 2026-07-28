@@ -1,320 +1,83 @@
 ---
-title: "Configure Your Accord Documentation Site with docs.json"
+title: "Connect Jira"
 sidebarTitle: "Jira"
-description: "The docs.json file controls every aspect of your Accord site — name, theme, colors, logo, navigation, footer, and more. Learn every available option."
+description: "Connect Jira to Verbels so approved tasks sync to your project as issues."
 ---
 
-Every Accord site is driven by a single source of truth: the `docs.json` file at the root of your repository. From your site's display name and brand colors to navigation structure and footer links, every visual and structural decision lives here. This guide walks you through every available field so you can confidently configure your documentation site without guessing.
+Connecting Jira lets Verbels send approved tasks straight to Jira as issues. Assignees and meeting context carry over automatically.
 
-<Tip>
-  Add `"$schema": "https://schema.accord.dev/docs.json"` as the first field in your `docs.json` to unlock full autocomplete and inline validation in VS Code and other JSON-aware editors.
-</Tip>
+## Before you start
 
-## Schema Overview
+You'll need two things.
 
-The table below lists every top-level field in `docs.json`, its type, and whether it is required.
+- **A Jira account.** Cloud or Data Center both work.
+- **Access to at least one Jira project.** Verbels needs somewhere to send tasks. If you're not sure whether you have access, open your Jira workspace and confirm you can see the project you want to use.
 
-| Field        | Type     | Required | Description                                                    |
-| ------------ | -------- | -------- | -------------------------------------------------------------- |
-| `$schema`    | string   | No       | URL to the JSON schema — enables IDE autocomplete              |
-| `name`       | string   | **Yes**  | The display name of your documentation site                    |
-| `baseUrl`    | string   | No       | The canonical URL of your site (required for custom domains)   |
-| `theme`      | string   | No       | Built-in theme preset: `"default"`, `"ocean"`, or `"forest"`  |
-| `colors`     | object   | No       | Custom brand colors for primary, light, and dark modes         |
-| `favicon`    | string   | No       | Path to your favicon file (`.ico`, `.png`, or `.svg`)          |
-| `logo`       | object   | No       | Paths to light-mode and dark-mode logo images                  |
-| `navbar`     | object   | No       | Top navigation links and primary call-to-action button         |
-| `navigation` | array    | **Yes**  | Ordered list of navigation groups, pages, and nested sections  |
-| `footer`     | object   | No       | Footer content including social media links                    |
-| `contextual` | object   | No       | Contextual action buttons shown alongside every page           |
-| `analytics`  | object   | No       | Analytics provider configuration (Google Analytics, Fathom)   |
+## Connect Jira
 
----
+<Steps>
+  <Step title="Open the Integrations page">
+    Click **Integrations** in the sidebar. You'll see Jira listed under **Available integrations.**
 
-## Top-Level Fields
+    <Frame>
+      ![The Integrations page showing Jira as an available integration](/images/integrations/jira/integrations-page.png)
+    </Frame>
+  </Step>
 
-### `$schema`
+  <Step title="Click Connect Jira">
+    Verbels redirects you to Atlassian to grant access.
+  </Step>
 
-<ParamField path="$schema" type="string">
-  The URL to the official Accord JSON schema. Adding this field enables your editor to validate your configuration and offer autocomplete suggestions as you type. It has no effect on your deployed site.
+  <Step title="Approve the permissions">
+    Atlassian shows what Verbels is asking for. Review the permissions and click **Accept.**
 
-  ```json
-  "$schema": "https://schema.accord.dev/docs.json"
-  ```
-</ParamField>
+    <Frame>
+      ![Atlassian permissions consent screen for Verbels](/images/integrations/jira/permissions-consent.png)
+    </Frame>
+  </Step>
 
-### `name`
+  <Step title="Wait for the success message">
+    Verbels confirms the connection with a **Connection successful** dialog.
 
-<ParamField path="name" type="string" required>
-  The display name of your documentation site. This appears in the browser tab, the navbar, and any auto-generated meta tags.
+    <Frame>
+      ![Connection successful dialog after connecting Jira](/images/integrations/jira/connection-successful.png)
+    </Frame>
 
-  ```json
-  "name": "Acme Docs"
-  ```
-</ParamField>
+    Click **Continue** to return to the Integrations page. Jira now shows under **Connected.**
+  </Step>
+</Steps>
 
-### `baseUrl`
+## What Verbels asks for
 
-<ParamField path="baseUrl" type="string">
-  The fully qualified canonical URL of your site, including the protocol. This is required when you configure a custom domain so that Accord generates correct sitemap and canonical link tags.
+The Atlassian consent screen shows two permissions.
 
-  ```json
-  "baseUrl": "https://docs.acme.com"
-  ```
-</ParamField>
+- **View jira-work.** Lets Verbels read the Jira projects you have access to so it can send tasks to them.
+- **Update jira-work.** Lets Verbels create new issues and assign them to Jira users.
 
-### `theme`
+Verbels doesn't modify or delete existing Jira issues. It only creates new ones from tasks you approve.
 
-<ParamField path="theme" type="string">
-  A built-in theme preset that sets default typography, spacing, and component styles. Accepted values are `"default"`, `"ocean"`, and `"forest"`. You can override any theme token using the `colors` block.
+## How tasks map to Jira issues
 
-  ```json
-  "theme": "ocean"
-  ```
-</ParamField>
+Each approved task becomes a Jira issue with the following mapping.
 
----
+- **Task title.** Becomes the Jira issue summary.
+- **Assignee.** Set on the issue if Verbels can match the person to a Jira user by email. If it can't, the issue syncs unassigned.
+- **Meeting context.** The meeting name, date, and a link to the transcript go into the issue description.
 
-## `colors`
+Issues are created with the default issue type for your project, usually **Task.**
 
-The `colors` object lets you define your brand's primary color and specify overrides for light and dark modes independently.
+## Disconnect Jira
 
-<ParamField path="colors.primary" type="string">
-  A hex color code used as the site-wide accent color — applied to links, active navigation items, and interactive components.
-</ParamField>
+Open the Integrations page and click **Disconnect** on the Jira card.
 
-<ParamField path="colors.light" type="string">
-  An optional override for the primary color in light mode only. Useful when your brand color needs to meet contrast requirements against a white background.
-</ParamField>
+<Frame>
+  ![Disconnect Jira confirmation dialog](/images/integrations/jira/disconnect-confirm.png)
+</Frame>
 
-<ParamField path="colors.dark" type="string">
-  An optional override for the primary color in dark mode only. Use this when your standard brand color doesn't read well against dark surfaces.
-</ParamField>
+Verbels asks you to confirm. Click **Disconnect** to proceed.
 
-```json
-"colors": {
-  "primary": "#6366F1",
-  "light": "#818CF8",
-  "dark": "#4F46E5"
-}
-```
+Disconnecting Jira does three things.
 
----
-
-## `favicon`
-
-<ParamField path="favicon" type="string">
-  A repo-relative path to your favicon. Accord supports `.ico`, `.png`, and `.svg` formats. SVG favicons scale perfectly at any size and are recommended.
-
-  ```json
-  "favicon": "/assets/favicon.svg"
-  ```
-</ParamField>
-
----
-
-## `logo`
-
-The `logo` object accepts separate images for light and dark backgrounds, letting you swap between a dark-text logo and a light-text logo automatically.
-
-<ParamField path="logo.light" type="string">
-  Path to the logo image displayed when the site is in light mode.
-</ParamField>
-
-<ParamField path="logo.dark" type="string">
-  Path to the logo image displayed when the site is in dark mode.
-</ParamField>
-
-<ParamField path="logo.href" type="string">
-  An optional URL the logo links to. Defaults to your site root (`/`) if omitted.
-</ParamField>
-
-```json
-"logo": {
-  "light": "/assets/logo-dark-text.svg",
-  "dark": "/assets/logo-light-text.svg",
-  "href": "https://acme.com"
-}
-```
-
----
-
-## `navbar`
-
-The `navbar` object controls the links and call-to-action button rendered in the top navigation bar.
-
-<ParamField path="navbar.links" type="array">
-  An array of link objects. Each object requires a `label` (string) and an `href` (string). Links appear in the navbar from left to right.
-</ParamField>
-
-<ParamField path="navbar.primary" type="object">
-  A prominently styled button in the top-right of the navbar. Provide a `label` and `href`. This is ideal for a "Get Started" or "Sign Up" call to action.
-</ParamField>
-
-```json
-"navbar": {
-  "links": [
-    { "label": "Blog", "href": "https://acme.com/blog" },
-    { "label": "Changelog", "href": "https://acme.com/changelog" }
-  ],
-  "primary": {
-    "label": "Get Started",
-    "href": "https://app.acme.com/signup"
-  }
-}
-```
-
----
-
-## `navigation`
-
-The `navigation` array defines the complete left-sidebar structure of your site. It is ordered, and each entry is a **group** object containing a `group` label and a `pages` array.
-
-<ParamField path="navigation[].group" type="string" required>
-  The label displayed above this group of pages in the sidebar.
-</ParamField>
-
-<ParamField path="navigation[].pages" type="array" required>
-  An ordered list of page paths (without the `.mdx` extension) or nested group objects for sub-sections.
-</ParamField>
-
-```json
-"navigation": [
-  {
-    "group": "Getting Started",
-    "pages": ["introduction", "quickstart"]
-  },
-  {
-    "group": "Configuration",
-    "pages": [
-      "configuration/settings",
-      "configuration/custom-domain",
-      "configuration/integrations"
-    ]
-  }
-]
-```
-
----
-
-## `footer`
-
-The `footer` object controls your site's footer content. The `socials` sub-object maps platform names to profile URLs. Accord renders the appropriate brand icon automatically.
-
-<ParamField path="footer.socials" type="object">
-  A key-value map of social platform names to URLs. Supported keys: `"github"`, `"twitter"`, `"linkedin"`, `"youtube"`, `"discord"`, `"slack"`.
-</ParamField>
-
-```json
-"footer": {
-  "socials": {
-    "github": "https://github.com/acme",
-    "twitter": "https://twitter.com/acmehq",
-    "discord": "https://discord.gg/acme"
-  }
-}
-```
-
----
-
-## `contextual`
-
-The `contextual` block configures the floating action buttons that appear alongside every page — typically used for feedback, edit links, or support shortcuts.
-
-<ParamField path="contextual.options" type="array">
-  An array of option strings. Accepted values are `"feedback"` (thumbs-up/down widget), `"edit"` (link to edit the page on GitHub), and `"support"` (link to your support channel).
-</ParamField>
-
-```json
-"contextual": {
-  "options": ["feedback", "edit", "support"]
-}
-```
-
-<Note>
-  The `"edit"` option requires your GitHub repository to be connected via the GitHub integration. See the [Integrations guide](/configuration/integrations) for setup instructions.
-</Note>
-
----
-
-## Complete Annotated Example
-
-Below is a fully annotated `docs.json` that demonstrates every field in context. You can use this as a starting template for your own site.
-
-```json docs.json
-{
-  "$schema": "https://schema.accord.dev/docs.json",
-
-  "name": "Acme Docs",
-  "baseUrl": "https://docs.acme.com",
-
-  "theme": "default",
-
-  "colors": {
-    "primary": "#6366F1",
-    "light": "#818CF8",
-    "dark": "#4F46E5"
-  },
-
-  "favicon": "/assets/favicon.svg",
-
-  "logo": {
-    "light": "/assets/logo-dark-text.svg",
-    "dark": "/assets/logo-light-text.svg",
-    "href": "https://acme.com"
-  },
-
-  "navbar": {
-    "links": [
-      { "label": "Blog", "href": "https://acme.com/blog" },
-      { "label": "Changelog", "href": "https://acme.com/changelog" }
-    ],
-    "primary": {
-      "label": "Get Started Free",
-      "href": "https://app.acme.com/signup"
-    }
-  },
-
-  "navigation": [
-    {
-      "group": "Getting Started",
-      "pages": ["introduction", "quickstart"]
-    },
-    {
-      "group": "Configuration",
-      "pages": [
-        "configuration/settings",
-        "configuration/custom-domain",
-        "configuration/integrations"
-      ]
-    },
-    {
-      "group": "API Reference",
-      "pages": ["api-reference/overview", "api-reference/authentication"]
-    }
-  ],
-
-  "footer": {
-    "socials": {
-      "github": "https://github.com/acme",
-      "twitter": "https://twitter.com/acmehq",
-      "discord": "https://discord.gg/acme",
-      "linkedin": "https://linkedin.com/company/acme"
-    }
-  },
-
-  "contextual": {
-    "options": ["feedback", "edit", "support"]
-  },
-
-  "analytics": {
-    "ga4": {
-      "measurementId": "G-XXXXXXXXXX"
-    }
-  }
-}
-```
-
-<Tip>
-  Keep your `docs.json` committed alongside your content. Every change to this file triggers an automatic redeploy when you push to your connected GitHub repository.
-</Tip>
+- Approved tasks stop syncing to Jira until you reconnect a workflow tool.
+- Issues already in Jira stay put. Verbels doesn't delete anything you've already synced.
+- Verbels's access to your Atlassian account is revoked. Reconnecting later means going through the full setup again.

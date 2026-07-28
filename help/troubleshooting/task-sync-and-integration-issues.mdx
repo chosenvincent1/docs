@@ -1,0 +1,48 @@
+---
+title: "Task sync and integration issues"
+sidebarTitle: "Task sync and integration issues"
+description: "Fix problems connecting Jira or Asana and syncing extracted tasks."
+---
+
+Use this guide when Jira or Asana disconnects, a task does not sync, or an assignee is missing.
+
+## Tasks have not synced
+
+Verbels does not send extracted tasks automatically. Open the meeting, review the **Tasks** tab, then click **Sync tasks to workflow**.
+
+If the tasks still do not appear:
+
+1. Open **Integrations** and confirm that the correct tool is connected.
+2. Confirm that you can access the Jira or Asana project receiving the tasks.
+3. Return to the meeting and check the tools shown under **Workflow**.
+4. Try the sync again.
+
+## The integration needs to reconnect
+
+An expired or revoked connection can stop syncing. Open **Integrations**, reconnect Jira or Asana, and complete the authorization prompts.
+
+Make sure you reconnect the account that has access to the correct project.
+
+## A task synced without an assignee
+
+Verbels matches meeting participants to Jira or Asana users by email address.
+
+If the participant uses a different email address in the workflow tool, Verbels cannot complete the match. Assign the task manually in Jira or Asana, or make sure the email addresses match before the next sync.
+
+## A synced task did not update in Verbels
+
+Syncing is one-way. Changes made in Jira or Asana do not update the original task in Verbels.
+
+Tasks already synced also remain in the workflow tool if you later disconnect the integration.
+
+## The wrong workflow account is connected
+
+Disconnect the integration, then reconnect using the correct Jira or Asana account. Confirm that the account can access the project you want to use.
+
+<Warning>
+  Verbels does not delete tasks already created in Jira or Asana. Remove an unwanted synced task from the workflow tool itself.
+</Warning>
+
+## Still not working?
+
+Keep the meeting name, workflow tool, project name, and failed task available, then email [support@verbels.dev](mailto:support@verbels.dev).

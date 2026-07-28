@@ -1,323 +1,63 @@
 ---
-title: "Callout Components: Notes, Tips, Warnings in Accord"
+title: "Profile"
 sidebarTitle: "Profile"
-description: "Use Note, Tip, Info, and Warning callouts in Accord to highlight important information, best practices, and critical alerts in your MDX pages."
+description: "Update your profile, meeting access preference, and connected calendars in Verbels."
 ---
 
-Callout components let you pull important information out of the body text and give it a distinct visual treatment so readers can't miss it. Accord ships four semantic callout types — each with its own icon and colour — plus `<Steps>` for sequential workflows, `<Accordion>` for collapsible content, and `<Tabs>` for presenting alternatives side by side. All of these components are globally available in every `.mdx` file with no imports required.
+Open **Settings** and select **Account** to manage your profile and meeting preferences.
 
-## Callout types
+{/* Image needed: Full Account settings page showing Profile, Preferences, and Calendar. Suggested path: /images/account-and-settings/account-settings.png */}
 
-Choose your callout based on the nature of the information you're communicating. Using the semantically correct type helps readers quickly calibrate how much attention they need to pay.
+## Update your name
 
-| Component | When to use |
-|---|---|
-| `<Note>` | Supplementary context that is useful but not urgent |
-| `<Tip>` | A best practice, shortcut, or productivity hint |
-| `<Info>` | Neutral, factual information that clarifies a concept |
-| `<Warning>` | A potential footgun, breaking change, or action to avoid |
+Your profile shows the name and email address connected to your Verbels account.
 
-### `<Note>`
-
-Use `<Note>` for supplementary information that adds context without implying any risk. It renders with a neutral blue treatment.
-
-````text
-<Note>
-  Accord rebuilds your docs site automatically whenever you push to the
-  branch configured in your project settings. Manual deploys are not
-  required for content-only changes.
-</Note>
-````
-
-**Rendered:**
-
-<Note>
-  Accord rebuilds your docs site automatically whenever you push to the
-  branch configured in your project settings. Manual deploys are not
-  required for content-only changes.
-</Note>
-
-### `<Tip>`
-
-Use `<Tip>` to share a best practice, a less-obvious feature, or a workflow shortcut that makes readers more productive.
-
-````text
-<Tip>
-  Run `accord dev` locally before pushing. The local preview catches broken
-  component syntax and missing `href` values before they reach your live site.
-</Tip>
-````
-
-**Rendered:**
-
-<Tip>
-  Run `accord dev` locally before pushing. The local preview catches broken
-  component syntax and missing `href` values before they reach your live site.
-</Tip>
-
-### `<Info>`
-
-Use `<Info>` to surface neutral, factual context — version numbers, platform requirements, or behaviour clarifications — that doesn't carry urgency or risk.
-
-````text
-<Info>
-  Accord supports MDX 2. Component syntax follows the JSX specification,
-  so boolean props can be written as `expandable` rather than
-  `expandable={true}`.
-</Info>
-````
-
-**Rendered:**
-
-<Info>
-  Accord supports MDX 2. Component syntax follows the JSX specification,
-  so boolean props can be written as `expandable` rather than
-  `expandable={true}`.
-</Info>
-
-### `<Warning>`
-
-Use `<Warning>` for actions that can cause data loss, breakage, or hard-to-reverse consequences. Reserve this callout for genuine risks so it retains its visual weight.
-
-````text
-<Warning>
-  Deleting a page from `docs.json` removes it from navigation immediately
-  after your next deploy. Any external links pointing to that URL will
-  return a 404. Set up a redirect in your project settings before removing
-  the page.
-</Warning>
-````
-
-**Rendered:**
-
-<Warning>
-  Deleting a page from `docs.json` removes it from navigation immediately
-  after your next deploy. Any external links pointing to that URL will
-  return a 404. Set up a redirect in your project settings before removing
-  the page.
-</Warning>
-
----
-
-## Steps
-
-The `<Steps>` and `<Step>` components render a numbered, vertically connected sequence of instructions. They are ideal for onboarding flows, CLI setup guides, and any task where order matters.
-
-Each `<Step>` takes a `title` prop for its heading and accepts any MDX content — prose, code blocks, callouts, images — as its body.
-
-````text
-<Steps>
-  <Step title="Install the Accord CLI">
-    Install the CLI globally with your preferred package manager:
-
-    ```bash
-    npm install -g accord-cli
-    ```
-  </Step>
-  <Step title="Initialise your project">
-    From your repository root, run the initialisation command. It creates
-    a `docs.json` config file and a `docs/` folder with a starter page.
-
-    ```bash
-    accord init
-    ```
-  </Step>
-  <Step title="Start the local preview">
-    Spin up a hot-reloading preview at `http://localhost:3000`:
-
-    ```bash
-    accord dev
-    ```
-
-    <Tip>
-      The dev server watches all `.mdx` files and `docs.json`. Changes
-      to either reload the preview automatically.
-    </Tip>
-  </Step>
-  <Step title="Push and deploy">
-    Commit your changes and push to your configured deployment branch.
-    Accord picks up the push and publishes your site within seconds.
-
-    ```bash
-    git add . && git commit -m "docs: initial Accord setup"
-    git push origin main
-    ```
-  </Step>
-</Steps>
-````
-
-**Rendered:**
+To change your name:
 
 <Steps>
-  <Step title="Install the Accord CLI">
-    Install the CLI globally with your preferred package manager:
-
-    ```bash
-    npm install -g accord-cli
-    ```
+  <Step title="Open your account settings">
+    Open **Settings**, then select **Account**.
   </Step>
-  <Step title="Initialise your project">
-    From your repository root, run the initialisation command. It creates
-    a `docs.json` config file and a `docs/` folder with a starter page.
-
-    ```bash
-    accord init
-    ```
+  <Step title="Edit your details">
+    Click the edit icon next to **Details**.
   </Step>
-  <Step title="Start the local preview">
-    Spin up a hot-reloading preview at `http://localhost:3000`:
-
-    ```bash
-    accord dev
-    ```
-
-    <Tip>
-      The dev server watches all `.mdx` files and `docs.json`. Changes
-      to either reload the preview automatically.
-    </Tip>
-  </Step>
-  <Step title="Push and deploy">
-    Commit your changes and push to your configured deployment branch.
-    Accord picks up the push and publishes your site within seconds.
-
-    ```bash
-    git add . && git commit -m "docs: initial Accord setup"
-    git push origin main
-    ```
+  <Step title="Save your changes">
+    Update your first or last name, then save the changes.
   </Step>
 </Steps>
 
----
+Your sign-in email and role appear under **Others**. These fields are not changed from the profile editor.
 
-## Accordion
+{/* Image needed: Close-up of the Profile section with the edit icon and name fields. Suggested path: /images/account-and-settings/edit-profile.png */}
 
-The `<Accordion>` component renders a collapsible panel with a clickable title row. It's perfect for FAQ sections, optional deep-dives, and reference material that would otherwise clutter a page if shown inline.
+## Choose which meetings Verbels joins
 
-The `title` prop sets the visible label on the collapsed row. Everything between the opening and closing tags is the body revealed on expand.
+Under **Preferences**, choose how Verbels joins meetings on your connected calendar.
 
-````text
-<Accordion title="What happens if I delete docs.json?">
-  Accord requires `docs.json` to build your site. If the file is missing
-  from your repository's root, the build will fail and your previously
-  deployed site will remain live until the issue is resolved. Re-add the
-  file and push to trigger a successful build.
-</Accordion>
+- **Join all meetings on my connected calendar.** Verbels joins every eligible meeting.
+- **Join only meetings I'm hosting.** Verbels joins meetings you organize.
+- **Don't join automatically (manual only).** Verbels only joins meetings you add manually.
 
-<Accordion title="Can I use custom React components?">
-  Yes. Place your component files in the `components/` folder at your
-  repository root and import them at the top of any `.mdx` page:
+Select one option. The new preference applies to future meetings.
 
-  ```mdx
-  import { PricingTable } from '../components/PricingTable'
+## Manage your calendar
 
-  <PricingTable plan="pro" />
-  ```
+The **Calendar** section shows your connected calendar accounts. Verbels supports Google Calendar and Outlook Calendar.
 
-  Custom components are bundled at build time and fully supported in
-  Accord's MDX pipeline.
-</Accordion>
-````
+### Connect a calendar
 
-**Rendered:**
+Click **Connect Google calendar** or **Connect Outlook calendar**, then follow the sign-in and permission prompts.
 
-<Accordion title="What happens if I delete docs.json?">
-  Accord requires `docs.json` to build your site. If the file is missing
-  from your repository's root, the build will fail and your previously
-  deployed site will remain live until the issue is resolved. Re-add the
-  file and push to trigger a successful build.
-</Accordion>
+{/* Image needed: Calendar connection prompt with the Continue button. Suggested path: /images/account-and-settings/connect-calendar-prompt.png */}
 
-<Accordion title="Can I use custom React components?">
-  Yes. Place your component files in the `components/` folder at your
-  repository root and import them at the top of any `.mdx` page:
+### Resync a calendar
 
-  ```mdx
-  import { PricingTable } from '../components/PricingTable'
+If your meetings are missing or out of date, click **Resync** next to the connected calendar. Verbels checks the calendar again and refreshes your meetings.
 
-  <PricingTable plan="pro" />
-  ```
+### Disconnect a calendar
 
-  Custom components are bundled at build time and fully supported in
-  Accord's MDX pipeline.
-</Accordion>
+Click **Disconnect** next to the connected calendar. Verbels stops reading that calendar and will not automatically join its future meetings.
 
----
-
-## Tabs
-
-The `<Tabs>` and `<Tab>` components let you present multiple versions of the same content — different programming languages, operating systems, or user roles — without duplicating your page structure. Each `<Tab>` requires a `title` prop that appears as the clickable label.
-
-````text
-<Tabs>
-  <Tab title="macOS / Linux">
-    Open a terminal and run:
-
-    ```bash
-    curl -sSL https://get.accord.dev | bash
-    ```
-
-    The installer adds the `accord` binary to `/usr/local/bin` and
-    verifies the installation automatically.
-  </Tab>
-  <Tab title="Windows">
-    Download and run the installer from the
-    [Accord releases page](https://github.com/accord/accord/releases).
-
-    Alternatively, install via Winget:
-
-    ```powershell
-    winget install Accord.AccordCLI
-    ```
-  </Tab>
-  <Tab title="Docker">
-    Pull the official image and mount your docs directory:
-
-    ```bash
-    docker run --rm -v $(pwd):/docs -p 3000:3000 accord/accord dev
-    ```
-
-    The preview will be available at `http://localhost:3000`.
-  </Tab>
-</Tabs>
-````
-
-**Rendered:**
-
-<Tabs>
-  <Tab title="macOS / Linux">
-    Open a terminal and run:
-
-    ```bash
-    curl -sSL https://get.accord.dev | bash
-    ```
-
-    The installer adds the `accord` binary to `/usr/local/bin` and
-    verifies the installation automatically.
-  </Tab>
-  <Tab title="Windows">
-    Download and run the installer from the
-    [Accord releases page](https://github.com/accord/accord/releases).
-
-    Alternatively, install via Winget:
-
-    ```powershell
-    winget install Accord.AccordCLI
-    ```
-  </Tab>
-  <Tab title="Docker">
-    Pull the official image and mount your docs directory:
-
-    ```bash
-    docker run --rm -v $(pwd):/docs -p 3000:3000 accord/accord dev
-    ```
-
-    The preview will be available at `http://localhost:3000`.
-  </Tab>
-</Tabs>
-
-<Note>
-  The active tab selection is not persisted across page navigations. If you
-  want users to set a global language preference that persists site-wide,
-  use a `<CodeGroup>` inside your code sections — see the
-  [Code Blocks](/components/code) page for details.
-</Note>
+<Warning>
+  Disconnecting a calendar does not delete meetings that Verbels has already processed.
+</Warning>

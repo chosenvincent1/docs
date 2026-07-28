@@ -1,5 +1,61 @@
 ---
-title: "Review and Approve Tasks"
+title: "Reviewing and approving tasks"
 sidebarTitle: "Reviewing and approving tasks"
-description: "Learn the foundational concepts of Accord: how pages, navigation groups, deployments, and the docs.json configuration file work together."
+description: "Review the tasks Verbels extracts from a meeting and sync the approved work to Jira or Asana."
 ---
+
+Verbels turns action items from a meeting into tasks. Before those tasks reach Jira or Asana, review them on the meeting page and make sure the work is clear and assigned to the right person.
+
+## Open the meeting tasks
+
+Open **Meetings** in the sidebar and select the meeting you want to review. On the meeting page, open the **Tasks** tab.
+
+The meeting header gives you context while you review:
+
+- The meeting name and date
+- The recording and its playback controls
+- The meeting participants
+- The connected workflow tools available for syncing
+
+If you need to confirm how a task came up, switch between **Tasks** and **Transcript**. The transcript shows the speaker and timestamp for each part of the conversation.
+
+## Review each task
+
+Check every extracted task before you sync it. Make sure:
+
+- **The task is specific.** Someone reading it later should understand what needs to happen.
+- **The assignee is correct.** Confirm that the task belongs to the right meeting participant.
+- **The context is accurate.** Compare the task with the summary or transcript if anything is unclear.
+- **The task is ready to leave Verbels.** Only send work that your team is prepared to track in Jira or Asana.
+
+<Tip>
+  Use the recording and transcript together when a task is ambiguous. The transcript helps you find the discussion, and the recording preserves its original context.
+</Tip>
+
+## Prepare tasks for syncing
+
+Verbels shows the connected destinations under **Workflow**. A workspace can have Jira, Asana, or both available.
+
+Before syncing, confirm that the integration you want to use is connected. If no workflow tool is available, connect one from **Integrations** in the sidebar.
+
+Assignees carry over when Verbels can match a participant's email address to a user in the connected tool. If Verbels cannot find a match, the task may sync without an assignee.
+
+## Sync tasks to your workflow
+
+When the tasks are ready, click **Sync tasks to workflow** in the top-right corner of the meeting page. Verbels sends the approved tasks to the connected workflow tool.
+
+The sync is one-way:
+
+- Changes you make later in Jira or Asana do not update the task in Verbels.
+- Tasks already sent to a workflow tool stay there if you later disconnect the integration.
+- Verbels does not modify or delete existing Jira issues or Asana tasks.
+
+<Warning>
+  Review task names, assignees, and context before syncing. Changes made in the workflow tool do not flow back to Verbels.
+</Warning>
+
+## If a task is not ready
+
+Leave the task in Verbels and return to it after you confirm the details. Nothing should leave Verbels until you trigger the sync from the meeting page.
+
+If a task needs more context, open the **Transcript** tab or play the relevant part of the recording before you continue.

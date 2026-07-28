@@ -1,7 +1,7 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "luma",
-  "name": "Accord",
+  "name": "Verbels",
   "colors": {
     "primary": "#6366F1",
     "light": "#818CF8",
@@ -16,13 +16,13 @@
     "links": [
       {
         "label": "Support",
-        "href": "mailto:support@accord.dev"
+        "href": "mailto:support@verbels.dev"
       }
     ],
     "primary": {
       "type": "button",
       "label": "Sign in",
-      "href": "https://app.accord.com/login"
+      "href": "https://app.verbels.com/login"
     }
   },
   "navigation": {
@@ -33,9 +33,7 @@
         "pages": [
           "introduction",
           "quickstart",
-          "create-account",
-          "workspace-setup",
-          "meeting-audio-access"
+          "create-account"
         ]
       },
       {
@@ -43,29 +41,16 @@
         "icon": "chart-bar",
         "pages": [
           "dashboard/overview",
-          "dashboard/analytics",
-          "dashboard/needs-attention",
-          "dashboard/recent-activity"
+          "dashboard/analytics"
         ]
       },
       {
         "group": "Meetings",
         "icon": "video",
         "pages": [
-          "meetings/how-meetings-work",
-          "meetings/transcriptions",
-          "meetings/meeting-notes",
-          "meetings/action-items-and-tasks",
+          "meetings/managing-meetings",
+          "meetings/meeting-notes-and-transcripts",
           "meetings/reviewing-and-approving-tasks"
-        ]
-      },
-      {
-        "group": "Calendar",
-        "icon": "calendar",
-        "pages": [
-          "calendar/connect-calendar",
-          "calendar/meeting-sync",
-          "calendar/calendar-settings"
         ]
       },
       {
@@ -74,8 +59,7 @@
         "pages": [
           "integrations/overview",
           "integrations/jira",
-          "integrations/asana",
-          "integrations/disconnect-integration"
+          "integrations/asana"
         ]
       },
       {
@@ -84,7 +68,7 @@
         "pages": [
           "account-and-settings/profile",
           "account-and-settings/notifications",
-          "account-and-settings/switch-accounts"
+          "account-and-settings/delete-account"
         ]
       },
       {
@@ -96,11 +80,8 @@
             "group": "Troubleshooting",
             "expanded": false,
             "pages": [
-              "help/troubleshooting/transcription-failed",
-              "help/troubleshooting/calendar-not-syncing",
-              "help/troubleshooting/jira-connection-issues",
-              "help/troubleshooting/asana-connection-issues",
-              "help/troubleshooting/meeting-audio-not-detected"
+              "help/troubleshooting/meeting-and-transcription-issues",
+              "help/troubleshooting/task-sync-and-integration-issues"
             ]
           }
         ]

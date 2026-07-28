@@ -1,0 +1,82 @@
+---
+title: "Connect Asana"
+sidebarTitle: "Asana"
+description: "Connect Asana to Verbels so approved tasks sync to your project."
+---
+
+Connecting Asana lets Verbels send approved tasks straight to Asana. Assignees and meeting context carry over automatically.
+
+## Before you start
+
+You'll need two things.
+
+- **An Asana account.** Free or paid workspaces both work.
+- **Access to at least one Asana project.** Verbels needs somewhere to send tasks. If you're not sure whether you have access, open Asana and confirm you can see the project you want to use.
+
+## Connect Asana
+
+<Steps>
+  <Step title="Open the Integrations page">
+    Click **Integrations** in the sidebar. You'll see Asana listed under **Available integrations.**
+
+    <Frame>
+      ![The Integrations page showing Asana as an available integration](/images/integrations/asana/integrations-page.png)
+    </Frame>
+  </Step>
+
+  <Step title="Click Connect Asana">
+    Verbels redirects you to Asana to grant access.
+  </Step>
+
+  <Step title="Approve the permissions">
+    Asana shows what Verbels is asking for. Review the permissions and click **Allow.**
+
+    <Frame>
+      ![Asana permissions consent screen for Verbels](/images/integrations/asana/permissions-consent.png)
+    </Frame>
+  </Step>
+
+  <Step title="Wait for the success message">
+    Verbels confirms the connection with a **Connection successful** dialog.
+
+    <Frame>
+      ![Connection successful dialog after connecting Asana](/images/integrations/asana/connection-successful.png)
+    </Frame>
+
+    Click **Continue** to return to the Integrations page. Asana now shows under **Connected.**
+  </Step>
+</Steps>
+
+## What Verbels asks for
+
+The Asana consent screen shows the permissions Verbels needs.
+
+- **Read your workspaces and projects.** Lets Verbels see which projects you have access to so it can send tasks to them.
+- **Create tasks.** Lets Verbels add new tasks to the projects you choose.
+- **Assign tasks.** Lets Verbels set an assignee on each task when it can match the person to an Asana user.
+
+Verbels doesn't modify or delete existing Asana tasks. It only creates new ones from tasks you approve.
+
+## How tasks map to Asana tasks
+
+Each approved task becomes an Asana task with the following mapping.
+
+- **Task title.** Becomes the Asana task name.
+- **Assignee.** Set on the Asana task if Verbels can match the person to an Asana user by email. If it can't, the task syncs unassigned.
+- **Meeting context.** The meeting name, date, and a link to the transcript go into the task description.
+
+## Disconnect Asana
+
+Open the Integrations page and click **Disconnect** on the Asana card.
+
+<Frame>
+  ![Disconnect Asana confirmation dialog](/images/integrations/asana/disconnect-confirm.png)
+</Frame>
+
+Verbels asks you to confirm. Click **Disconnect** to proceed.
+
+Disconnecting Asana does three things.
+
+- Approved tasks stop syncing to Asana until you reconnect a workflow tool.
+- Tasks already in Asana stay put. Verbels doesn't delete anything you've already synced.
+- Verbels's access to your Asana account is revoked. Reconnecting later means going through the full setup again.

@@ -1,403 +1,45 @@
 ---
-title: "Code Blocks: Syntax Highlighting and Display Options"
+title: "Notifications"
 sidebarTitle: "Notifications"
-description: "Accord provides syntax-highlighted code blocks with titles, line numbers, diff markers, focus highlights, and multi-language CodeGroup tabs built in."
+description: "Choose which Verbels events notify you and how you receive notifications."
 ---
 
-Code blocks are one of the most read elements in any technical documentation site, so Accord gives them a full suite of display options out of the box. Every fenced code block gets automatic syntax highlighting, a one-click copy button, and a consistent visual style that matches your site theme — no configuration required. Beyond the basics, you can add file-name titles, line numbers, highlighted or focused line ranges, diff annotations, and grouped multi-language tabs using simple meta options written directly in the opening fence.
+Open **Settings** and select **Notifications** to control your notification preferences.
 
-## Basic syntax-highlighted block
+{/* Image needed: Full Notifications settings page showing the Events and Delivery sections. Suggested path: /images/account-and-settings/notification-settings.png */}
 
-Open a fenced code block with three backticks followed immediately by the language identifier. Accord uses this tag to apply the correct syntax highlighting grammar. Omitting the language tag produces a plain monospace block with no highlighting.
+## Choose event notifications
 
-````mdx
-```javascript
-function greet(name) {
-  return `Hello, ${name}!`;
-}
+Use the switches under **Events** to turn each notification on or off.
 
-console.log(greet("world"));
-```
-````
+- **Meeting processed.** Notifies you when Verbels finishes processing a meeting.
+- **Tasks ready for review.** Notifies you when extracted tasks are ready to check.
+- **Tasks successfully sent to workflow.** Confirms that tasks reached your connected workflow tool.
+- **Workflow sync failed.** Alerts you when Verbels cannot send tasks to the connected tool.
+- **Integration requires reconnection.** Alerts you when a connected service needs to be authorized again.
 
-**Rendered:**
-
-```javascript
-function greet(name) {
-  return `Hello, ${name}!`;
-}
-
-console.log(greet("world"));
-```
-
-Accord supports all major language identifiers including `typescript`, `python`, `go`, `rust`, `bash`, `json`, `yaml`, `sql`, `css`, `html`, `mdx`, and dozens more.
-
----
-
-## File title / filename header
-
-Add a filename or title to a code block by placing it after the language identifier on the opening fence line, separated by a space. Accord renders it as a labelled header tab above the code, making it clear which file the snippet belongs to.
-
-````mdx
-```python app.py
-from flask import Flask
-
-app = Flask(__name__)
-
-@app.route("/")
-def index():
-    return "Hello from Accord docs!"
-```
-````
-
-**Rendered:**
-
-```python app.py
-from flask import Flask
-
-app = Flask(__name__)
-
-@app.route("/")
-def index():
-    return "Hello from Accord docs!"
-```
+A blue switch means the notification is on. A gray switch means it is off.
 
 <Tip>
-  Use the actual filename when the snippet maps to a real file in your
-  project. For conceptual or illustrative snippets, a short descriptive
-  label like `example.ts` or `config snippet` is more helpful than a
-  generic title.
+  Keep failure and reconnection notifications on. They help you find problems that can stop tasks from reaching Jira or Asana.
 </Tip>
 
----
+## Choose how notifications arrive
 
-## Line numbers
+Under **Delivery**, choose where Verbels sends enabled notifications.
 
-Add the `lines` meta option to display line numbers in the gutter. This makes it easier to refer readers to specific lines in prose ("on line 4, notice that…") without them having to count manually.
+- **In-app notifications.** Shows notifications inside Verbels.
+- **Email notifications.** Sends notifications to the email address connected to your account.
 
-````mdx
-```typescript lines
-interface User {
-  id: string;
-  email: string;
-  createdAt: Date;
-}
+You can enable either option or use both.
 
-function formatUser(user: User): string {
-  return `${user.email} (joined ${user.createdAt.toDateString()})`;
-}
-```
-````
+Changing a delivery setting affects future notifications. It does not resend notifications you already received.
 
-**Rendered:**
+## Recommended setup
 
-```typescript lines
-interface User {
-  id: string;
-  email: string;
-  createdAt: Date;
-}
+For important updates without too many messages:
 
-function formatUser(user: User): string {
-  return `${user.email} (joined ${user.createdAt.toDateString()})`;
-}
-```
-
----
-
-## Highlighted lines
-
-Use the `highlight` meta option with a comma-separated list of line numbers or ranges to draw attention to the most important parts of a snippet. Highlighted lines receive a coloured background while the rest of the block remains at normal opacity.
-
-````mdx
-```yaml highlight={3-5}
-server:
-  port: 8080
-  tls:
-    cert: /etc/certs/server.crt
-    key: /etc/certs/server.key
-  timeout: 30s
-```
-````
-
-**Rendered:**
-
-```yaml highlight={3-5}
-server:
-  port: 8080
-  tls:
-    cert: /etc/certs/server.crt
-    key: /etc/certs/server.key
-  timeout: 30s
-```
-
-You can combine multiple ranges and individual lines: `highlight={1,3-5,8}` highlights line 1, lines 3 through 5, and line 8.
-
----
-
-## Focus lines
-
-The `focus` meta option dims every line *except* the ones you specify, creating a spotlight effect. Use it when you want readers to ignore the surrounding boilerplate and concentrate entirely on a particular expression or block.
-
-````mdx
-```go focus={6-9}
-package main
-
-import "fmt"
-
-func main() {
-    for i := 1; i <= 5; i++ {
-        fmt.Printf("Iteration %d\n", i)
-    }
-}
-```
-````
-
-**Rendered:**
-
-```go focus={6-9}
-package main
-
-import "fmt"
-
-func main() {
-    for i := 1; i <= 5; i++ {
-        fmt.Printf("Iteration %d\n", i)
-    }
-}
-```
-
-<Note>
-  You can combine `focus` and `lines` in the same block — for example
-  `focus={3-5} lines` — but avoid combining `focus` and `highlight` on
-  the same block, as the two effects conflict visually.
-</Note>
-
----
-
-## Diff markers
-
-Annotate individual lines as additions or deletions by appending an inline comment at the end of the line. Accord renders additions with a green `+` gutter indicator and deletions with a red `−` indicator, exactly like a Git diff.
-
-- Mark an added line: `// [!code ++]`
-- Mark a removed line: `// [!code --]`
-
-````mdx
-```javascript
-async function fetchUser(id) {
-  const res = await fetch(`/api/users/${id}`); // [!code --]
-  const res = await fetch(`/api/v2/users/${id}`); // [!code ++]
-  if (!res.ok) throw new Error("User not found");
-  return res.json();
-}
-```
-````
-
-**Rendered:**
-
-```javascript
-async function fetchUser(id) {
-  const res = await fetch(`/api/users/${id}`); // [!code --]
-  const res = await fetch(`/api/v2/users/${id}`); // [!code ++]
-  if (!res.ok) throw new Error("User not found");
-  return res.json();
-}
-```
-
-Diff markers are supported in any language that uses `//` comments. For languages with different comment syntax, use the appropriate marker style:
-
-| Language | Addition marker | Deletion marker |
-|---|---|---|
-| JavaScript, TypeScript, Go, Rust | `// [!code ++]` | `// [!code --]` |
-| Python, Ruby, Shell | `# [!code ++]` | `# [!code --]` |
-| HTML, XML | `<!-- [!code ++] -->` | `<!-- [!code --] -->` |
-| CSS | `/* [!code ++] */` | `/* [!code --] */` |
-
----
-
-## CodeGroup — multi-language tabs
-
-Wrap multiple code blocks inside a `<CodeGroup>` component to display them as a set of switchable tabs. Each block's filename or title becomes its tab label. This is the recommended pattern for showing the same command or concept in multiple languages or package managers.
-
-````text
-<CodeGroup>
-  ```bash npm
-  npm install @accord/sdk
-  ```
-
-  ```bash yarn
-  yarn add @accord/sdk
-  ```
-
-  ```bash pnpm
-  pnpm add @accord/sdk
-  ```
-
-  ```bash bun
-  bun add @accord/sdk
-  ```
-</CodeGroup>
-````
-
-**Rendered:**
-
-<CodeGroup>
-  ```bash npm
-  npm install @accord/sdk
-  ```
-
-  ```bash yarn
-  yarn add @accord/sdk
-  ```
-
-  ```bash pnpm
-  pnpm add @accord/sdk
-  ```
-
-  ```bash bun
-  bun add @accord/sdk
-  ```
-</CodeGroup>
-
-Here is a more complete example showing the same API call written in three languages:
-
-````text
-<CodeGroup>
-  ```typescript TypeScript
-  import { AccordClient } from "@accord/sdk";
-
-  const client = new AccordClient({ apiKey: process.env.ACCORD_API_KEY });
-
-  const page = await client.pages.get("getting-started");
-  console.log(page.title);
-  ```
-
-  ```python Python
-  from accord import AccordClient
-  import os
-
-  client = AccordClient(api_key=os.environ["ACCORD_API_KEY"])
-
-  page = client.pages.get("getting-started")
-  print(page.title)
-  ```
-
-  ```go Go
-  package main
-
-  import (
-      "fmt"
-      "os"
-      accord "github.com/accord/accord-go"
-  )
-
-  func main() {
-      client := accord.NewClient(os.Getenv("ACCORD_API_KEY"))
-      page, _ := client.Pages.Get("getting-started")
-      fmt.Println(page.Title)
-  }
-  ```
-</CodeGroup>
-````
-
-<Tip>
-  Always provide a meaningful tab label (the text after the language tag)
-  in a `<CodeGroup>`. A label like `TypeScript` or `npm` is far more
-  scannable than the raw language identifier alone.
-</Tip>
-
----
-
-## Expandable code blocks
-
-Long code blocks — configuration files, full module listings, verbose API responses — can overwhelm a page. Add the `expandable` meta option to collapse the block to a short preview by default, with a "Show more" toggle that expands the full content on demand.
-
-````mdx
-```json expandable
-{
-  "name": "my-docs",
-  "navigation": [
-    {
-      "group": "Getting Started",
-      "pages": ["introduction", "quickstart", "authentication"]
-    },
-    {
-      "group": "Components",
-      "pages": [
-        "components/overview",
-        "components/callouts",
-        "components/code",
-        "components/media"
-      ]
-    },
-    {
-      "group": "Configuration",
-      "pages": [
-        "configuration/docs-json",
-        "configuration/custom-domain",
-        "configuration/redirects",
-        "configuration/analytics"
-      ]
-    }
-  ],
-  "colors": {
-    "primary": "#6366f1",
-    "light": "#a5b4fc",
-    "dark": "#4338ca"
-  },
-  "favicon": "/favicon.svg",
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  }
-}
-```
-````
-
-**Rendered:**
-
-```json expandable
-{
-  "name": "my-docs",
-  "navigation": [
-    {
-      "group": "Getting Started",
-      "pages": ["introduction", "quickstart", "authentication"]
-    },
-    {
-      "group": "Components",
-      "pages": [
-        "components/overview",
-        "components/callouts",
-        "components/code",
-        "components/media"
-      ]
-    },
-    {
-      "group": "Configuration",
-      "pages": [
-        "configuration/docs-json",
-        "configuration/custom-domain",
-        "configuration/redirects",
-        "configuration/analytics"
-      ]
-    }
-  ],
-  "colors": {
-    "primary": "#6366f1",
-    "light": "#a5b4fc",
-    "dark": "#4338ca"
-  },
-  "favicon": "/favicon.svg",
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  }
-}
-```
-
-<Note>
-  `expandable` pairs well with `lines` — the line numbers help readers
-  orient themselves after expanding the block. Combine them as
-  ` ```json lines expandable `.
-</Note>
+- Keep **Meeting processed** and **Tasks ready for review** on.
+- Keep **Workflow sync failed** and **Integration requires reconnection** on.
+- Use in-app notifications for routine updates.
+- Turn on email notifications if you do not open Verbels regularly.

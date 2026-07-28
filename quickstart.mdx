@@ -1,64 +1,32 @@
 ---
 title: "Quickstart"
 sidebarTitle: "Quickstart"
-description: "Set up Accord and get your first meeting transcribed with tasks in under five minutes."
+description: "Set up Verbels and get your first meeting transcribed with tasks in under five minutes."
 ---
 
-This guide walks you through signing up for Accord, setting up your workspace, and getting your first meeting transcribed with tasks ready to review. The whole flow takes under five minutes.
+This guide gets you from zero to a transcribed meeting with extracted tasks in under five minutes. For the full details of each setup screen, see [create an Verbels account](/get-started/create-account).
 
 ## Before you start
 
 You'll need three things to complete this guide.
 
-- **A Google account.** Accord uses Google sign-in and connects to your Google Calendar.
+- **A Google account.** Verbels uses Google sign-in and connects to your Google Calendar.
 - **A meeting on your calendar.** Any meeting works. A 1:1, a standup, a customer call.
-- **Permission to add Accord to the meeting.** If it's a meeting you organized, you're set. If someone else organized it, ask them to allow external participants.
+- **Permission to add Verbels to the meeting.** If it's a meeting you organized, you're set. If someone else organized it, ask them to allow external participants.
 
-## Step 1: Sign in with Google
+## Step 1: Sign up and complete setup
 
-Go to [app.accord.dev](https://app.accord.dev) and click **Continue with Google**.
+Go to [app.verbels.dev](https://app.verbels.dev) and click **Continue with Google.** Verbels walks you through three quick screens.
 
-<Frame>
-  ![Accord sign-in screen with the Continue with Google button](/images/get-started/sign-in.png)
-</Frame>
+- **Sign in with Google.** Pick the Google account tied to the calendar you want Verbels to read.
+- **Set up your workspace.** Pick your role and choose which meetings Verbels should join. If you're not sure, pick **Only meetings I'm hosting.**
+- **Allow meeting audio access.** Click **Enable microphone access** and approve the browser prompt.
 
-Pick the Google account you want to use for Accord. This is the account whose calendar Accord will read, so use the one your meetings are on.
+<Tip>
+  See [create an Verbels account](/get-started/create-account) for a full walkthrough of each screen.
+</Tip>
 
-## Step 2: Set up your workspace
-
-Tell Accord who you are and which meetings to join.
-
-<Frame>
-  ![Workspace setup screen with role selection and meeting join preferences](/images/get-started/workspace-setup.png)
-</Frame>
-
-Pick your role from the options shown. This helps Accord tune how it extracts tasks for the kind of meetings you run.
-
-Then choose which meetings Accord should join. You have three options.
-
-- **All meetings on my calendar.** Accord joins everything. Best if most of your meetings produce tasks.
-- **Only meetings I'm hosting.** Accord joins meetings you organized. Skips ones you were invited to.
-- **Don't join automatically (manual only).** You add Accord to specific meetings yourself.
-
-If you're not sure, pick "Only meetings I'm hosting." You can change this later in settings.
-
-Click **Continue.**
-
-## Step 3: Allow meeting audio access
-
-Click **Enable microphone access** so Accord can listen to your meetings.
-
-<Frame>
-  ![Allow meeting audio access screen with the Enable microphone access button](/images/get-started/audio-access.png)
-</Frame>
-
-Your browser will ask for permission. Click **Allow.** Accord only listens during meetings on your calendar. You can turn this off anytime in settings.
-
-If you want to test Accord first without granting audio access, click **Skip for now.** You won't get transcripts until you enable it.
-
-Click **Continue** to land on your dashboard.
-
-## Step 4: Connect your calendar
+## Step 2: Connect your calendar
 
 From the dashboard, find the **Get started** card and click **Connect your calendar.**
 
@@ -66,53 +34,24 @@ From the dashboard, find the **Get started** card and click **Connect your calen
   ![Dashboard with the Get started checklist showing the connect calendar step](/images/get-started/connect-calendar.png)
 </Frame>
 
-Accord will redirect you to Google to grant calendar access. Pick the same Google account you signed up with and approve the permissions.
+Verbels redirects you to Google to grant calendar access. Pick the same Google account you signed up with and approve the permissions.
 
-Once connected, Accord reads your upcoming meetings and queues up the ones that match the join preference you picked in step 2.
+Once connected, Verbels reads your upcoming meetings and queues up the ones that match the join preference you picked during setup.
 
 <Check>
   You should see your upcoming meetings listed under **Upcoming meetings** on the dashboard.
 </Check>
 
-## Step 5: Have a meeting
+## Step 3: Have a meeting
 
-Run your next scheduled meeting normally. Accord joins as a participant, records the audio, and starts processing as soon as the call ends.
+Run your next scheduled meeting normally. Verbels joins as a participant, records the audio, and starts processing as soon as the call ends.
 
 Within a few minutes, open **Meetings** in the sidebar and click the meeting that just finished. You'll see three things.
 
 - **The transcript.** A clean record of the conversation you can read, search, and edit.
 - **Meeting notes.** A summary of what your team discussed.
-- **Tasks.** Action items Accord pulled from the conversation, each with an assignee.
+- **Tasks.** Action items Verbels pulled from the conversation, each with an assignee.
 
 <Check>
-  This is the moment Accord delivers. You went from a meeting to a list of assigned tasks without writing a single note.
+  This is the moment Verbels delivers. You went from a meeting to a list of assigned tasks without writing a single note.
 </Check>
-
-## What's next
-
-You now have Accord running on your meetings. Two things to set up next.
-
-<CardGroup cols={2}>
-  <Card title="Connect Jira or Asana" icon="plug" href="/integrations/overview">
-    Send approved tasks to your project management tool so the work shows up where your team already tracks it.
-  </Card>
-  <Card title="Review and approve tasks" icon="circle-check" href="/meetings/reviewing-and-approving-tasks">
-    Learn how to edit assignments, fix context, and approve tasks before they sync.
-  </Card>
-</CardGroup>
-
-## Common first-time issues
-
-<AccordionGroup>
-  <Accordion title="Accord didn't join my meeting">
-    Check that your calendar is connected (dashboard → Get started → Connect your calendar) and that the meeting matches your join preference. If you picked "Only meetings I'm hosting," Accord won't join meetings someone else organized. See [meeting bot did not join](/help/troubleshooting/meeting-audio-not-detected).
-  </Accordion>
-
-  <Accordion title="The transcript is missing or incomplete">
-    Audio access must be enabled for transcription to work. Open settings and confirm microphone access is on. If it is, the meeting may have had audio quality issues. See [transcription failed](/help/troubleshooting/transcription-failed).
-  </Accordion>
-
-  <Accordion title="I want to skip a specific meeting">
-    Open the meeting in your calendar view inside Accord and toggle off the join setting for that meeting. See [calendar settings](/calendar/calendar-settings).
-  </Accordion>
-</AccordionGroup>
